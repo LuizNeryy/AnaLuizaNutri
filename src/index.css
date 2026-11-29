@@ -72,6 +72,7 @@
   --color-brand-carambola: #c4b818;
   --color-brand-goiaba: #eea4c2;
   --color-brand-mirtilo: #48679d;
+  --color-brand-creme: #faf8f2;
 }
 
 @theme {
@@ -82,10 +83,14 @@
   --color-brand-carambola: #c4b818;
   --color-brand-goiaba: #eea4c2;
   --color-brand-mirtilo: #48679d;
+  --color-brand-creme: #faf8f2;
 
-  --font-serif-editorial: 'Newsreader', 'Playfair Display', 'Charles Rosie', Georgia, serif;
-  --font-sans-clean: 'Plus Jakarta Sans', 'Maxima Nouva', system-ui, sans-serif;
-  --font-display-charles: 'Charles Rosie', 'Newsreader', Georgia, serif;
+  --font-serif-editorial: 'Charles Rosie', 'Newsreader', 'Playfair Display', Georgia, serif;
+  --font-sans-clean: 'Maxima Nouva', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-charles: 'Charles Rosie', serif;
+  --font-nouva: 'Maxima Nouva', sans-serif;
+  --font-mairo: 'Mairo', sans-serif;
+  --font-austral: 'Austral Slab Rough', serif;
 }
 
 @layer base {

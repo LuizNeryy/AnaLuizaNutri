@@ -36,7 +36,7 @@ const EBOOKS_DATA: Ebook[] = [
     title: 'Guia de Alimentação Sem Neuras',
     subtitle: 'O passo a passo para se alimentar bem sem dietas restritivas',
     tag: 'Gratuito',
-    tagColor: 'bg-[#5E6B1E] text-white',
+    tagColor: 'bg-brand-oliva text-white',
     price: 'R$ 0,00',
     isFree: true,
     description:
@@ -81,7 +81,7 @@ const EBOOKS_DATA: Ebook[] = [
     title: 'Manual de Organização & Meal Prep',
     subtitle: 'Cozinhe para a semana toda em apenas 2 horas com sabor',
     tag: 'Lançamento',
-    tagColor: 'bg-[#48679D] text-white',
+    tagColor: 'bg-brand-mirtilo text-white',
     price: 'R$ 34,90',
     originalPrice: 'R$ 67,00',
     isFree: false,
@@ -116,17 +116,17 @@ export function EbooksSection() {
   })
 
   return (
-    <section id="ebooks" className="py-24 bg-[#FAF8F2] relative overflow-hidden border-t border-[#EFE9D2]">
+    <section id="ebooks" className="py-24 bg-[#FAF8F2] relative overflow-hidden border-t border-brand-aveia">
       {/* Detalhe de fundo sutil */}
-      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-[#EEA4C2]/15 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-[#5E6B1E]/10 blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-brand-goiaba/15 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-brand-oliva/10 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Cabeçalho da Seção */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE9D2] border border-[#5E6B1E]/20 text-[#5E6B1E] text-xs font-semibold uppercase tracking-wider mb-4">
-            <BookOpen size={14} className="text-[#5E6B1E]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-aveia border border-brand-oliva/20 text-brand-oliva text-xs font-semibold uppercase tracking-wider mb-4">
+            <BookOpen size={14} className="text-brand-oliva" />
             <span>Materiais & E-books Digitais</span>
           </div>
 
@@ -144,8 +144,8 @@ export function EbooksSection() {
               onClick={() => setActiveTab('todos')}
               className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                 activeTab === 'todos'
-                  ? 'bg-[#5E6B1E] text-white shadow-md'
-                  : 'bg-white text-gray-600 border border-gray-200 hover:bg-[#EFE9D2]/60'
+                  ? 'bg-brand-oliva text-white shadow-md'
+                  : 'bg-white text-gray-600 border border-gray-200 hover:bg-brand-aveia/60'
               }`}
             >
               Todos os Materiais
@@ -154,8 +154,8 @@ export function EbooksSection() {
               onClick={() => setActiveTab('gratuitos')}
               className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                 activeTab === 'gratuitos'
-                  ? 'bg-[#5E6B1E] text-white shadow-md'
-                  : 'bg-white text-gray-600 border border-gray-200 hover:bg-[#EFE9D2]/60'
+                  ? 'bg-brand-oliva text-white shadow-md'
+                  : 'bg-white text-gray-600 border border-gray-200 hover:bg-brand-aveia/60'
               }`}
             >
               Gratuitos
@@ -164,8 +164,8 @@ export function EbooksSection() {
               onClick={() => setActiveTab('pagos')}
               className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                 activeTab === 'pagos'
-                  ? 'bg-[#5E6B1E] text-white shadow-md'
-                  : 'bg-white text-gray-600 border border-gray-200 hover:bg-[#EFE9D2]/60'
+                  ? 'bg-brand-oliva text-white shadow-md'
+                  : 'bg-white text-gray-600 border border-gray-200 hover:bg-brand-aveia/60'
               }`}
             >
               E-books Completos
@@ -182,21 +182,21 @@ export function EbooksSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="bg-white rounded-3xl border border-[#EFE9D2] hover:border-[#5E6B1E]/40 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group"
+              className="bg-white rounded-3xl border border-brand-aveia hover:border-brand-oliva/40 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group"
             >
               {/* Topo do Card com Cobertura Visual de Livro */}
-              <div className="p-7 pb-5 bg-gradient-to-br from-[#FAF8F2] to-[#EFE9D2]/40 border-b border-[#EFE9D2]/80 relative">
+              <div className="p-7 pb-5 bg-gradient-to-br from-[#FAF8F2] to-[#EFE9D2]/40 border-b border-brand-aveia/80 relative">
                 <div className="flex items-center justify-between mb-4">
                   <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${ebook.tagColor}`}>
                     {ebook.tag}
                   </span>
                   <div className="flex items-center gap-1 text-xs text-gray-500">
-                    <FileText size={14} className="text-[#5E6B1E]" />
+                    <FileText size={14} className="text-brand-oliva" />
                     <span>{ebook.pages}</span>
                   </div>
                 </div>
 
-                <h3 className="font-title text-xl font-bold text-gray-900 group-hover:text-[#5E6B1E] transition-colors mb-2 leading-snug">
+                <h3 className="font-title text-xl font-bold text-gray-900 group-hover:text-brand-oliva transition-colors mb-2 leading-snug">
                   {ebook.title}
                 </h3>
 
@@ -218,7 +218,7 @@ export function EbooksSection() {
                     </p>
                     {ebook.highlights.map((item, i) => (
                       <div key={i} className="flex items-start gap-2.5 text-xs text-gray-700 leading-relaxed">
-                        <CheckCircle2 size={15} className="text-[#5E6B1E] shrink-0 mt-0.5" />
+                        <CheckCircle2 size={15} className="text-brand-oliva shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </div>
                     ))}
@@ -247,7 +247,7 @@ export function EbooksSection() {
                     onClick={() => handleOrder(ebook.whatsappMessage)}
                     className={`w-full py-3.5 px-6 rounded-2xl font-title text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 shadow-sm cursor-pointer ${
                       ebook.isFree
-                        ? 'bg-[#5E6B1E] hover:bg-[#4E5919] text-white hover:shadow-md'
+                        ? 'bg-brand-oliva hover:bg-[#4E5919] text-white hover:shadow-md'
                         : 'bg-[#E8701A] hover:bg-[#D46313] text-white hover:shadow-lg hover:scale-[1.01]'
                     }`}
                   >
@@ -262,8 +262,8 @@ export function EbooksSection() {
         </div>
 
         {/* Garantia e Suporte */}
-        <div className="mt-14 max-w-2xl mx-auto rounded-2xl bg-[#EFE9D2]/50 border border-[#5E6B1E]/15 p-5 flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
-          <div className="w-10 h-10 rounded-full bg-[#5E6B1E]/10 flex items-center justify-center text-[#5E6B1E] shrink-0">
+        <div className="mt-14 max-w-2xl mx-auto rounded-2xl bg-brand-aveia/50 border border-brand-oliva/15 p-5 flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
+          <div className="w-10 h-10 rounded-full bg-brand-oliva/10 flex items-center justify-center text-brand-oliva shrink-0">
             <ShieldCheck size={22} />
           </div>
           <div>

@@ -1,328 +1,252 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { motion } from 'framer-motion'
 import {
   BookOpen,
   ArrowLeft,
   MessageCircle,
-  FileText,
+  Sparkles,
+  Bell,
   CheckCircle2,
-  Download,
-  ShoppingBag,
-  ArrowRight,
-  ShieldCheck,
-  Search,
-  Sparkles
 } from 'lucide-react'
 
 const WHATSAPP_PHONE = '553184759120'
 
-export interface EbookItem {
-  id: string
-  title: string
-  subtitle: string
-  tag: string
-  tagColor: string
-  price: string
-  originalPrice?: string
-  isFree?: boolean
-  description: string
-  highlights: string[]
-  format: string
-  pages: string
-  actionLabel: string
-  whatsappMessage?: string
-  externalUrl?: string
-}
-
-// Quando a nutricionista não tiver cadastrado materiais, basta deixar o array vazio []
-// Exemplo ativo:
-export const EBOOKS_CATALOG: EbookItem[] = [
-  /* Pode ser deixado vazio [] quando não houver materiais cadastrados */
-]
-
 export function EbooksPage() {
-  const [activeTab, setActiveTab] = useState<'todos' | 'gratuitos' | 'pagos'>('todos')
-  const [searchTerm, setSearchTerm] = useState('')
-
   function openWhatsApp(msg?: string) {
     const text =
       msg ||
-      'Olá, Ana Luiza! Acessei sua página de materiais e gostaria de mais informações.'
+      'Olá, Ana Luiza! Acessei sua página de materiais e gostaria de saber quando sairão novos e-books.'
     const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`
     window.open(url, '_blank')
   }
 
-  function handleAction(item: EbookItem) {
-    if (item.externalUrl) {
-      window.open(item.externalUrl, '_blank')
-    } else {
-      openWhatsApp(item.whatsappMessage || `Olá, Ana Luiza! Gostaria de adquirir o material: ${item.title}`)
-    }
-  }
-
-  const hasItems = EBOOKS_CATALOG.length > 0
-
-  const filteredEbooks = EBOOKS_CATALOG.filter((item) => {
-    const matchesSearch =
-      item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      item.description.toLowerCase().includes(searchTerm.toLowerCase())
-
-    if (!matchesSearch) return false
-    if (activeTab === 'gratuitos') return item.isFree
-    if (activeTab === 'pagos') return !item.isFree
-    return true
-  })
-
   return (
-    <div className="min-h-screen bg-[#FAF8F2] text-gray-900 font-sans selection:bg-[#EEA4C2]/40 selection:text-[#5E6B1E]">
-      
-      {/* 1. Header Minimalista da Página de E-books */}
-      <header className="sticky top-0 z-50 bg-[#5E6B1E] text-white shadow-md border-b border-[#4E5919]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-4">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-white/90 hover:text-white transition font-medium text-sm group"
-          >
-            <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-white/20 flex items-center justify-center transition">
-              <ArrowLeft size={16} />
-            </div>
-            <span>Voltar ao Início</span>
-          </Link>
+    <div className="min-h-screen bg-brand-creme text-brand-couve selection:bg-brand-goiaba/30 selection:text-brand-couve font-sans overflow-x-hidden flex flex-col justify-between">
+      <div>
+        {/* ====================================================================
+            1. HEADER BOUTIQUE COM VOLTAR AO INÍCIO & LOGO OFICIAL
+            ==================================================================== */}
+        <header className="sticky top-0 z-50 bg-[#E6E6E9]/95 backdrop-blur-md shadow-xs border-b border-brand-couve/10 py-3.5 transition-all">
+          <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-brand-couve hover:text-brand-mexerica transition-colors group"
+            >
+              <div className="w-8 h-8 rounded-full bg-brand-couve/10 group-hover:bg-brand-mexerica group-hover:text-white flex items-center justify-center transition-colors">
+                <ArrowLeft className="w-4 h-4" />
+              </div>
+              <span className="hidden sm:inline">Voltar ao Início</span>
+            </Link>
 
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-full bg-[#4E5919] border border-[#EEA4C2]/40 flex items-center justify-center text-white font-title font-bold text-sm shadow-inner">
-              AL
-            </div>
-            <div className="hidden sm:block text-left leading-tight">
-              <span className="block font-title text-base font-bold text-white tracking-wide">Ana Luiza</span>
-              <span className="block text-[10px] uppercase tracking-widest text-[#EFE9D2] font-semibold">Nutricionista</span>
-            </div>
-          </Link>
+            <Link to="/" className="flex items-center gap-3">
+              <img
+                src="/assets/v2/logos/logotipo_7.1.png"
+                alt="Ana Luiza Ribeiro - Nutricionista"
+                className="h-9 md:h-11 w-auto object-contain transition-transform hover:scale-[1.02]"
+              />
+            </Link>
 
-          <button
-            onClick={() => openWhatsApp('Olá, Ana Luiza! Acessei sua página de e-books e materiais e gostaria de falar com você.')}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#E8701A] hover:bg-[#D46313] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition active:scale-[0.98] cursor-pointer"
-          >
-            <MessageCircle size={15} />
-            <span className="hidden sm:inline">Falar no WhatsApp</span>
-            <span className="sm:hidden">WhatsApp</span>
-          </button>
-        </div>
-      </header>
+            <button
+              onClick={() =>
+                openWhatsApp(
+                  'Olá, Ana Luiza! Estou na página de e-books e gostaria de tirar uma dúvida.'
+                )
+              }
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-mirtilo hover:bg-brand-mirtilo/90 text-white text-xs font-semibold shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span className="hidden sm:inline">WhatsApp</span>
+            </button>
+          </div>
+        </header>
 
-      {/* 2. Hero da Página de Materiais */}
-      <section className="relative py-16 sm:py-20 border-b border-[#EFE9D2] overflow-hidden bg-gradient-to-b from-[#FAF8F2] to-[#EFE9D2]/30">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE9D2] border border-[#5E6B1E]/20 text-[#5E6B1E] text-xs font-semibold uppercase tracking-wider mb-4">
-            <BookOpen size={14} className="text-[#5E6B1E]" />
-            <span>Biblioteca Digital & E-books</span>
+        {/* ====================================================================
+            2. HERO EDITORIAL (MANTIDO CONFORME APROVADO)
+            ==================================================================== */}
+        <section className="relative pt-14 pb-20 md:pt-20 md:pb-28 bg-[#e6e6e8] overflow-hidden">
+          {/* Adesivo Decorativo Oficial 1 no Fundo */}
+          <div className="absolute -right-12 -top-12 md:-right-8 md:-top-8 w-60 h-60 md:w-80 md:h-80 opacity-15 pointer-events-none select-none rotate-12">
+            <img
+              src="/assets/v2/stickers/adesivo_1.png"
+              alt=""
+              className="w-full h-full object-contain"
+            />
           </div>
 
-          <h1 className="font-title text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1F2913] tracking-tight leading-tight mb-4">
-            E-books & Materiais Educativos
-          </h1>
+          <div className="max-w-5xl mx-auto px-6 md:px-12 text-center relative z-10">
+            <motion.div
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-oliva text-white text-xs font-semibold uppercase tracking-wider mb-6 shadow-xs"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-brand-carambola" />
+              <span>Biblioteca Digital & Materiais</span>
+            </motion.div>
 
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            Guias práticos, receitas e estratégias com embasamento científico para você ter autonomia alimentar e cuidar da sua saúde no dia a dia.
-          </p>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-editorial-serif text-brand-couve leading-[1.12] mb-6"
+            >
+              Autonomia, ciência e sabor{' '}
+              <span className="font-editorial-italic text-brand-oliva underline decoration-brand-goiaba underline-offset-8">
+                para a sua rotina real.
+              </span>
+            </motion.h1>
 
-          {/* Se houver materiais, mostra o filtro e busca */}
-          {hasItems && (
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <div className="relative w-full sm:w-72">
-                <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-                <input
-                  type="text"
-                  placeholder="Buscar por tema ou título..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 text-sm bg-white border border-[#EFE9D2] rounded-full focus:outline-none focus:border-[#5E6B1E] transition shadow-2xs"
-                />
-              </div>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="text-base sm:text-lg md:text-xl text-brand-couve/85 font-normal max-w-3xl mx-auto leading-relaxed"
+            >
+              Materiais desenvolvidos com embasamento científico e linguagem acolhedora para você construir uma relação leve com o seu prato no dia a dia.
+            </motion.p>
+          </div>
 
-              <div className="flex gap-2">
-                <button
-                  onClick={() => setActiveTab('todos')}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
-                    activeTab === 'todos'
-                      ? 'bg-[#5E6B1E] text-white shadow-xs'
-                      : 'bg-white text-gray-600 border border-gray-200 hover:bg-[#EFE9D2]/50'
-                  }`}
-                >
-                  Todos
-                </button>
-                <button
-                  onClick={() => setActiveTab('gratuitos')}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
-                    activeTab === 'gratuitos'
-                      ? 'bg-[#5E6B1E] text-white shadow-xs'
-                      : 'bg-white text-gray-600 border border-gray-200 hover:bg-[#EFE9D2]/50'
-                  }`}
-                >
-                  Gratuitos
-                </button>
-                <button
-                  onClick={() => setActiveTab('pagos')}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
-                    activeTab === 'pagos'
-                      ? 'bg-[#5E6B1E] text-white shadow-xs'
-                      : 'bg-white text-gray-600 border border-gray-200 hover:bg-[#EFE9D2]/50'
-                  }`}
-                >
-                  Pagos
-                </button>
-              </div>
+          {/* Onda Orgânica de Transição */}
+          <div className="absolute -bottom-[1px] left-0 right-0 w-full overflow-hidden leading-none z-10 pointer-events-none">
+            <svg
+              className="relative block w-full h-8 sm:h-12 md:h-16 text-brand-creme"
+              viewBox="0 0 1440 120"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M0,45 C320,115 540,-5 860,50 C1140,105 1320,15 1440,55 L1440,120 L0,120 Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+        </section>
+
+        {/* ====================================================================
+            3. ÁREA DE MATERIAIS EM PREPARAÇÃO / COMING SOON EDITORIAL
+            ==================================================================== */}
+        <main className="max-w-4xl mx-auto px-6 md:px-12 py-16 md:py-24">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="bg-brand-aveia/70 rounded-[2.5rem] p-8 sm:p-12 md:p-14 border border-brand-couve/10 shadow-lg text-center relative overflow-hidden"
+          >
+            {/* Adesivo Oficial 4 no Canto Superior */}
+            <div className="absolute -top-4 -right-4 w-20 h-20 md:w-28 md:h-28 pointer-events-none select-none rotate-6 opacity-70">
+              <img
+                src="/assets/v2/stickers/adesivo_4.png"
+                alt="Adesivo Oficial"
+                className="w-full h-full object-contain"
+              />
             </div>
-          )}
-        </div>
-      </section>
 
-      {/* 3. Conteúdo Principal */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Caso 1: SEM CONTEÚDOS */}
-        {!hasItems || filteredEbooks.length === 0 ? (
-          <div className="max-w-md mx-auto py-16 text-center">
-            <div className="w-20 h-20 rounded-full bg-[#EFE9D2] border border-[#5E6B1E]/20 flex items-center justify-center text-[#5E6B1E] mx-auto mb-6 shadow-inner">
-              <BookOpen size={32} />
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-oliva/10 border border-brand-oliva/20 flex items-center justify-center text-brand-oliva mx-auto mb-6 shadow-xs">
+              <Sparkles className="w-8 h-8 sm:w-10 sm:h-10 text-brand-oliva" />
             </div>
-            
-            <h2 className="font-title text-2xl font-bold text-[#1F2913] mb-3">
-              Não há conteúdos ainda.
+
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-brand-oliva bg-brand-oliva/10 px-4 py-1.5 rounded-full mb-4">
+              Em Desenvolvimento
+            </span>
+
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-editorial-serif text-brand-couve mb-4 leading-snug">
+              Novos materiais estão sendo{' '}
+              <span className="font-editorial-italic text-brand-oliva">
+                preparados com carinho.
+              </span>
             </h2>
-            
-            <p className="text-sm text-gray-600 leading-relaxed mb-8">
-              Novos e-books, guias nutricionais e materiais práticos estão sendo preparados com carinho e ciência. Fique atento(a) ou fale comigo para novidades!
+
+            <p className="text-sm sm:text-base text-brand-couve/80 max-w-xl mx-auto leading-relaxed mb-8 font-light">
+              No momento, não temos e-books disponíveis para aquisição imediata. Nossos guias práticos, receitas e materiais educativos estão em fase de elaboração com base em ciência e na vida real.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            {/* Destaques do que vem por aí */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto text-left mb-10">
+              <div className="p-4 rounded-2xl bg-white/70 border border-brand-couve/10">
+                <CheckCircle2 className="w-4 h-4 text-brand-oliva mb-2" />
+                <p className="text-xs font-bold text-brand-couve">Guia Prático</p>
+                <p className="text-[11px] text-brand-couve/70 mt-0.5">Montagem de pratos inteligentes para a rotina.</p>
+              </div>
+              <div className="p-4 rounded-2xl bg-white/70 border border-brand-couve/10">
+                <CheckCircle2 className="w-4 h-4 text-brand-mirtilo mb-2" />
+                <p className="text-xs font-bold text-brand-couve">Substituições</p>
+                <p className="text-[11px] text-brand-couve/70 mt-0.5">Como comer bem em viagens e restaurantes.</p>
+              </div>
+              <div className="p-4 rounded-2xl bg-white/70 border border-brand-couve/10">
+                <CheckCircle2 className="w-4 h-4 text-brand-mexerica mb-2" />
+                <p className="text-xs font-bold text-brand-couve">Sem Restrições</p>
+                <p className="text-[11px] text-brand-couve/70 mt-0.5">Alimentação com prazer e sem terrorismo.</p>
+              </div>
+            </div>
+
+            {/* Botões de Ação */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <button
-                onClick={() => openWhatsApp('Olá, Ana Luiza! Gostaria de saber quando saem novos e-books e materiais.')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#5E6B1E] hover:bg-[#4E5919] px-6 py-3 text-sm font-bold text-white shadow-md transition cursor-pointer"
+                onClick={() =>
+                  openWhatsApp(
+                    'Olá, Ana Luiza! Gostaria de ser avisado(a) assim que você lançar novos e-books e materiais educativos.'
+                  )
+                }
+                className="btn-pill-primary w-full sm:w-auto text-xs sm:text-sm px-8 py-4 shadow-md hover:shadow-lg hover:scale-105 transition-all cursor-pointer flex items-center justify-center gap-2"
               >
-                <Sparkles size={16} />
-                <span>Avisar-me no WhatsApp</span>
+                <Bell className="w-4 h-4" />
+                <span>Quero ser avisado(a) no WhatsApp</span>
               </button>
 
               <Link
                 to="/"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-gray-50 border border-gray-200 px-6 py-3 text-sm font-bold text-gray-700 transition"
+                className="btn-pill-outline w-full sm:w-auto text-xs sm:text-sm px-6 py-4 flex items-center justify-center gap-2 bg-white/80 hover:bg-white"
               >
-                <ArrowLeft size={16} />
-                <span>Voltar ao site</span>
+                <ArrowLeft className="w-4 h-4" />
+                <span>Voltar à Página Inicial</span>
               </Link>
             </div>
-          </div>
-        ) : (
-          /* Caso 2: GRADE DE E-BOOKS */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-            {filteredEbooks.map((ebook, idx) => (
-              <motion.div
-                key={ebook.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className="bg-white rounded-3xl border border-[#EFE9D2] hover:border-[#5E6B1E]/40 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group"
-              >
-                <div className="p-7 pb-5 bg-gradient-to-br from-[#FAF8F2] to-[#EFE9D2]/40 border-b border-[#EFE9D2]/80">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${ebook.tagColor}`}>
-                      {ebook.tag}
-                    </span>
-                    <div className="flex items-center gap-1 text-xs text-gray-500">
-                      <FileText size={14} className="text-[#5E6B1E]" />
-                      <span>{ebook.pages}</span>
-                    </div>
-                  </div>
+          </motion.div>
+        </main>
+      </div>
 
-                  <h3 className="font-title text-xl font-bold text-gray-900 group-hover:text-[#5E6B1E] transition-colors mb-2 leading-snug">
-                    {ebook.title}
-                  </h3>
-
-                  <p className="text-xs text-gray-600 leading-relaxed font-medium">
-                    {ebook.subtitle}
-                  </p>
-                </div>
-
-                <div className="p-7 flex-1 flex flex-col justify-between space-y-6">
-                  <div>
-                    <p className="text-sm text-gray-600 leading-relaxed mb-6">
-                      {ebook.description}
-                    </p>
-
-                    <div className="space-y-3 pt-2">
-                      <p className="text-xs font-bold uppercase tracking-wider text-gray-400">
-                        O que você vai aprender:
-                      </p>
-                      {ebook.highlights.map((item, i) => (
-                        <div key={i} className="flex items-start gap-2.5 text-xs text-gray-700 leading-relaxed">
-                          <CheckCircle2 size={15} className="text-[#5E6B1E] shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-6 border-t border-gray-100 mt-auto">
-                    <div className="flex items-baseline justify-between mb-4">
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-title text-2xl font-extrabold text-[#1F2913]">
-                          {ebook.price}
-                        </span>
-                        {ebook.originalPrice && (
-                          <span className="text-xs text-gray-400 line-through">
-                            {ebook.originalPrice}
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-[11px] text-gray-500 font-medium">
-                        {ebook.format}
-                      </span>
-                    </div>
-
-                    <button
-                      onClick={() => handleAction(ebook)}
-                      className={`w-full py-3.5 px-6 rounded-2xl font-title text-sm font-bold flex items-center justify-center gap-2 transition-all duration-200 shadow-sm cursor-pointer ${
-                        ebook.isFree
-                          ? 'bg-[#5E6B1E] hover:bg-[#4E5919] text-white hover:shadow-md'
-                          : 'bg-[#E8701A] hover:bg-[#D46313] text-white hover:shadow-lg hover:scale-[1.01]'
-                      }`}
-                    >
-                      {ebook.isFree ? <Download size={16} /> : <ShoppingBag size={16} />}
-                      <span>{ebook.actionLabel}</span>
-                      <ArrowRight size={15} />
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        )}
-
-        {/* Garantia e Suporte */}
-        <div className="mt-16 max-w-2xl mx-auto rounded-2xl bg-[#EFE9D2]/50 border border-[#5E6B1E]/15 p-5 flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
-          <div className="w-10 h-10 rounded-full bg-[#5E6B1E]/10 flex items-center justify-center text-[#5E6B1E] shrink-0">
-            <ShieldCheck size={22} />
-          </div>
+      {/* ====================================================================
+          4. FOOTER OFICIAL SINCRONIZADO COM A MARCA
+          ==================================================================== */}
+      <footer className="bg-brand-couve text-brand-aveia pt-14 pb-10 border-t border-brand-couve relative overflow-hidden mt-12">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
-            <p className="text-xs font-bold text-gray-800">
-              Canal de Atendimento Aberto
+            <h4 className="text-xl font-editorial-serif text-brand-aveia mb-1">
+              Ana Luiza Ribeiro
+            </h4>
+            <p className="text-xs text-brand-aveia/70 font-light">
+              Nutricionista Clínica • CRN 38501 • Atendimento 100% Online
             </p>
-            <p className="text-xs text-gray-600 mt-0.5">
-              Dúvidas sobre os materiais ou quer um tema específico? Converse diretamente pelo WhatsApp da Ana Luiza.
-            </p>
+          </div>
+
+          <div className="flex items-center gap-4 text-xs">
+            <Link to="/" className="text-brand-aveia/80 hover:text-brand-carambola transition-colors">
+              Página Inicial
+            </Link>
+            <span className="text-brand-aveia/40">•</span>
+            <a
+              href={`https://wa.me/${WHATSAPP_PHONE}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-aveia/80 hover:text-brand-carambola transition-colors"
+            >
+              WhatsApp
+            </a>
+            <span className="text-brand-aveia/40">•</span>
+            <a
+              href="https://instagram.com/aluizanutri"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-aveia/80 hover:text-brand-carambola transition-colors"
+            >
+              Instagram
+            </a>
           </div>
         </div>
-      </main>
 
-      {/* 4. Rodapé */}
-      <footer className="bg-stone-900 text-gray-400 text-sm py-10 border-t border-stone-800 text-center">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
-          <p>© {new Date().getFullYear()} Ana Luiza Nutricionista (CRN 38501). Todos os direitos reservados.</p>
-          <p className="text-xs text-gray-500">Atendimento 100% Online para todo o Brasil e exterior.</p>
+        <div className="max-w-7xl mx-auto px-6 md:px-12 mt-8 pt-6 border-t border-white/10 text-center sm:text-left text-[11px] text-brand-aveia/50 font-light">
+          © {new Date().getFullYear()} Ana Luiza Ribeiro Nutricionista. Todos os direitos reservados.
         </div>
       </footer>
-
     </div>
   )
 }

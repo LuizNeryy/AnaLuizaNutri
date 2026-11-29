@@ -80,29 +80,33 @@ export function LandingPage() {
 
   const faqs = [
     {
-      q: 'Como funciona a primeira consulta?',
-      a: 'Nossa primeira consulta dura cerca de 1 hora a 1h30. É uma conversa profunda sobre sua rotina, histórico de saúde, preferências alimentares, relação com a comida e exames laboratoriais. Saímos com metas claras e possíveis de executar na sua realidade.',
+      q: 'Como funciona a consulta online?',
+      a: 'O atendimento é realizado de forma online, com coleta de informações por anamnese, avaliação nutricional, elaboração do plano alimentar e orientações individualizadas.',
     },
     {
-      q: 'O plano alimentar é entregue na hora?',
-      a: 'Para garantir um plano 100% individualizado, detalhado e com receitas adaptadas à sua rotina real, o planejamento alimentar completo é enviado em até 48 horas úteis via aplicativo exclusivo e PDF.',
+      q: 'Preciso fazer videochamada?',
+      a: 'O formato e a dinâmica do atendimento são informados no momento do agendamento, de acordo com a modalidade contratada.',
     },
     {
-      q: 'Você atende online ou presencial?',
-      a: 'Atendo de ambas as formas! Online para todo o Brasil e exterior por videochamada com a mesma profundidade, ou presencial em consultório acolhedor em Belo Horizonte/MG.',
+      q: 'Quando recebo meu plano alimentar?',
+      a: 'O plano alimentar é elaborado individualmente e entregue em até três dias úteis após a consulta.',
     },
     {
-      q: 'Vou precisar cortar tudo o que eu gosto?',
-      a: 'Absolutamente não. Meu trabalho é pautado no fim do terrorismo nutricional. A melhor dieta é a que cabe na sua vida social, no seu bolso e no seu coração.',
+      q: 'O plano alimentar é personalizado?',
+      a: 'Sim. As orientações consideram seu histórico, suas necessidades nutricionais, seus objetivos, sua rotina e suas preferências alimentares.',
     },
     {
-      q: 'Como funciona o suporte entre as consultas?',
-      a: 'Você terá acesso direto ao meu WhatsApp profissional para tirar dúvidas de mercado, cardápios em restaurantes e ajustes de receitas, sem ficar desamparado(a).',
+      q: 'Posso tirar dúvidas depois da consulta?',
+      a: 'Sim. Cada modalidade possui condições específicas de suporte, que são apresentadas antes da contratação.',
+    },
+    {
+      q: 'Como faço para agendar?',
+      a: 'Basta clicar no botão de WhatsApp e entrar em contato para receber as informações sobre disponibilidade e contratação.',
     },
   ]
 
   return (
-    <div className="min-h-screen bg-[#FAF8F2] text-[#284D2C] selection:bg-[#eea4c2]/30 selection:text-[#284d2c] font-sans">
+    <div className="min-h-screen bg-brand-creme text-brand-couve selection:bg-brand-goiaba/30 selection:text-brand-couve font-sans">
       {/* ====================================================================
           1. HEADER INTEGRADO & EDITORIAL
           ==================================================================== */}
@@ -124,21 +128,21 @@ export function LandingPage() {
           </a>
 
           {/* Navegação Desktop Centralizada */}
-          <nav className="hidden lg:flex items-center gap-2 absolute left-1/2 -translate-x-1/2">
+          <nav className="hidden lg:flex items-center gap-1.5 xl:gap-2 absolute left-1/2 -translate-x-1/2 whitespace-nowrap">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id
               return (
                 <a
                   key={link.id}
                   href={link.href}
-                  className={`text-xs uppercase tracking-wider font-semibold px-4 py-2 rounded-full transition-colors duration-200 relative ${
-                    isActive ? 'text-white' : 'text-[#284d2c] hover:text-[#EEA4C2]'
+                  className={`text-xs uppercase tracking-wider font-semibold px-3 xl:px-4 py-2 rounded-full transition-colors duration-200 relative whitespace-nowrap ${
+                    isActive ? 'text-white' : 'text-brand-couve hover:text-brand-goiaba'
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="activeNavIndicator"
-                      className="absolute inset-0 bg-[#48679D] rounded-full shadow-sm z-0"
+                      className="absolute inset-0 bg-brand-mirtilo rounded-full shadow-sm z-0"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -149,18 +153,18 @@ export function LandingPage() {
 
             <Link
               to="/ebooks"
-              className="text-xs uppercase tracking-wider font-semibold px-4 py-2 rounded-full text-[#5e6b1e] hover:text-[#EEA4C2] transition-colors flex items-center gap-1.5"
+              className="text-xs uppercase tracking-wider font-semibold px-3 xl:px-4 py-2 rounded-full bg-brand-mirtilo/10 text-brand-mirtilo hover:bg-brand-mirtilo hover:text-white transition-all flex items-center gap-1.5 shadow-2xs whitespace-nowrap"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              E-books
+              <span>E-books</span>
             </Link>
           </nav>
 
           {/* Botão Mobile */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Abrir menu"
-            className="lg:hidden p-2 text-[#284d2c] hover:text-[#e85900] transition-colors ml-auto"
+            aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+            className="lg:hidden p-2 text-brand-couve hover:text-brand-mexerica transition-colors ml-auto"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -172,7 +176,7 @@ export function LandingPage() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="lg:hidden bg-[#efe9d2] border-t border-[#284d2c]/10 px-6 py-6 shadow-xl"
+            className="lg:hidden bg-brand-aveia border-t border-brand-couve/10 px-6 py-6 shadow-xl"
           >
             <nav className="flex flex-col gap-4">
               {navLinks.map((link) => (
@@ -180,7 +184,7 @@ export function LandingPage() {
                   key={link.id}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-base font-medium text-[#284d2c] hover:text-[#e85900] py-1"
+                  className="text-base font-medium text-brand-couve hover:text-brand-mexerica py-1"
                 >
                   {link.label}
                 </a>
@@ -188,12 +192,12 @@ export function LandingPage() {
               <Link
                 to="/ebooks"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-base font-medium text-[#5e6b1e] hover:text-[#e85900] py-1 flex items-center gap-2"
+                className="text-base font-semibold text-brand-mirtilo hover:text-brand-mexerica py-1 flex items-center gap-2"
               >
                 <BookOpen className="w-4 h-4" />
                 E-books & Materiais
               </Link>
-              <div className="pt-4 border-t border-[#284d2c]/10">
+              <div className="pt-4 border-t border-brand-couve/10">
                 <a
                   href={WHATSAPP_LINK}
                   target="_blank"
@@ -240,11 +244,11 @@ export function LandingPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl leading-[1.08] text-[#284d2c] font-editorial-serif mb-6"
+              className="text-3xl sm:text-4xl md:text-5xl xl:text-6xl leading-[1.12] text-brand-couve font-editorial-serif mb-6 uppercase"
             >
-              Coma com paz e veja seu corpo responder com{' '}
-              <span className="font-editorial-italic font-normal text-[#5e6b1e] underline decoration-[#eea4c2] underline-offset-8">
-                vitalidade real.
+              Nutrição que respeita a sua individualidade e{' '}
+              <span className="font-editorial-italic font-normal text-brand-oliva underline decoration-brand-goiaba underline-offset-8 lowercase">
+                transforma sua relação com a alimentação.
               </span>
             </motion.h1>
 
@@ -253,9 +257,9 @@ export function LandingPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-base sm:text-lg md:text-xl text-[#284d2c]/85 font-normal leading-relaxed mb-6 sm:mb-8"
+              className="text-base sm:text-lg md:text-xl text-brand-couve/85 font-normal leading-relaxed mb-6 sm:mb-8"
             >
-              A alimentação deve se adaptar à sua rotina, à sua realidade e aos seus objetivos, nunca o contrário. Conquiste resultados consistentes com acolhimento, leveza e respaldo científico individualizado.
+              Cuidar da saúde não precisa significar viver de restrições. Através de uma abordagem individualizada e baseada em ciência, vamos construir estratégias nutricionais que façam sentido para você e para sua rotina.
             </motion.p>
 
             {/* FOTO NO MOBILE: banner aberto integrado (sem card duro cortado) */}
@@ -289,7 +293,7 @@ export function LandingPage() {
                 to="/ebooks"
                 className="btn-pill-outline w-full sm:w-auto text-base justify-center bg-white/80 hover:bg-white"
               >
-                <BookOpen className="w-4 h-4 text-[#5e6b1e]" />
+                <BookOpen className="w-4 h-4 text-brand-oliva" />
                 Conhecer E-books
               </Link>
             </motion.div>
@@ -299,27 +303,27 @@ export function LandingPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="mt-8 sm:mt-10 pt-6 sm:pt-7 border-t border-[#284d2c]/10 flex flex-wrap items-center justify-center lg:justify-start gap-3 w-full"
+              className="mt-8 sm:mt-10 pt-6 sm:pt-7 border-t border-brand-couve/10 flex flex-wrap items-center justify-center lg:justify-start gap-3 w-full"
             >
               {/* Badge 1: Verde Oliva sólido */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5e6b1e] text-white shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#c4b818]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-oliva text-white shadow-xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-carambola" />
                 <span className="text-xs font-semibold tracking-wide">100% Online</span>
                 <span className="text-[10px] text-white/80 font-light hidden sm:inline">• Brasil & Exterior</span>
               </div>
 
               {/* Badge 2: Mexerica Laranja sólido */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e85900] text-white shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-mexerica text-white shadow-xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-white" />
                 <span className="text-xs font-semibold tracking-wide">100% Individual</span>
                 <span className="text-[10px] text-white/80 font-light hidden sm:inline">• Rotina Real</span>
               </div>
 
               {/* Badge 3: Goiaba Rosa sólido */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#eea4c2] text-[#284d2c] shadow-xs font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#284d2c]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-goiaba text-brand-couve shadow-xs font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-couve" />
                 <span className="text-xs tracking-wide">Sem Terrorismo</span>
-                <span className="text-[10px] text-[#284d2c]/85 font-medium hidden sm:inline">• Alimentação com Paz</span>
+                <span className="text-[10px] text-brand-couve/85 font-medium hidden sm:inline">• Alimentação com Paz</span>
               </div>
             </motion.div>
           </div>
@@ -328,7 +332,7 @@ export function LandingPage() {
         {/* Onda Orgânica de Transição para a próxima seção */}
         <div className="absolute -bottom-[1px] left-0 right-0 w-full overflow-hidden leading-none z-10 pointer-events-none">
           <svg
-            className="relative block w-full h-12 sm:h-16 md:h-20 lg:h-24 text-[#284d2c]"
+            className="relative block w-full h-12 sm:h-16 md:h-20 lg:h-24 text-brand-couve"
             viewBox="0 0 1440 120"
             preserveAspectRatio="none"
           >
@@ -343,7 +347,7 @@ export function LandingPage() {
       {/* ====================================================================
           3. SEÇÃO APRESENTAÇÃO EDITORIAL (FUNDO VERDE COUVE #284D2C)
           ==================================================================== */}
-      <section id="sobre" className="pt-10 md:pt-14 pb-20 md:pb-28 bg-[#284d2c] text-[#efe9d2] relative overflow-hidden">
+      <section id="sobre" className="pt-10 md:pt-14 pb-20 md:pb-28 bg-brand-couve text-brand-aveia relative overflow-hidden">
         {/* Adesivo 17: Em pé, gigante na parte inferior esquerda da tela verde, saindo da tela e encostando apenas na quina inferior esquerda da foto */}
         <div className="absolute -left-16 sm:-left-20 md:-left-24 -bottom-24 sm:-bottom-32 md:-bottom-36 w-[420px] sm:w-[520px] md:w-[620px] h-[650px] sm:h-[800px] md:h-[950px] pointer-events-none select-none z-0 opacity-80 rotate-[6deg]">
           <img
@@ -365,7 +369,7 @@ export function LandingPage() {
               className="lg:col-span-5 relative z-10"
             >
               <div className="relative mx-auto max-w-md">
-                <div className="relative overflow-hidden rounded-[2.5rem] shadow-2xl border-4 border-[#efe9d2]/20 bg-[#284d2c]">
+                <div className="relative overflow-hidden rounded-[2.5rem] shadow-2xl border-4 border-brand-aveia/20 bg-brand-couve">
                   <img
                     src="/assets/v2/photos/ana_21.png"
                     alt="Nutricionista Ana Luiza Ribeiro"
@@ -393,64 +397,43 @@ export function LandingPage() {
               className="lg:col-span-7"
             >
               {/* Saudação Inicial Autoral */}
-              <h2 className="text-3xl sm:text-4xl md:text-5xl text-[#efe9d2] font-editorial-serif mb-4 leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl text-brand-aveia font-editorial-serif mb-4 leading-tight">
                 Oi, eu sou a Ana Luiza!
               </h2>
 
-              <p className="text-base sm:text-lg text-[#efe9d2]/90 leading-relaxed mb-4 font-light">
-                Se você chegou até aqui, provavelmente já ouviu muito <span className="text-[#eea4c2] font-normal">"corta isso"</span>, <span className="text-[#eea4c2] font-normal">"proibido aquilo"</span> e <span className="text-[#eea4c2] font-normal">"só volta a comer quando emagrecer"</span>.
+              <p className="text-base sm:text-lg text-brand-aveia/90 leading-relaxed mb-4 font-light">
+                Se você chegou até aqui, provavelmente já ouviu muito <span className="text-brand-goiaba font-normal">"corta isso"</span>, <span className="text-brand-goiaba font-normal">"proibido aquilo"</span> e <span className="text-brand-goiaba font-normal">"só volta a comer quando emagrecer"</span>.
               </p>
 
-              <p className="text-base sm:text-lg text-[#c4b818] italic font-editorial-italic font-normal mb-4">
+              <p className="text-base sm:text-lg text-brand-carambola italic font-editorial-italic font-normal mb-4">
                 Eu acredito exatamente no contrário.
               </p>
 
-              <p className="text-sm sm:text-base text-[#efe9d2]/85 leading-relaxed mb-6 font-light">
-                Dieta não precisa ser sofrimento, e comida não é sua inimiga. Sou nutricionista, pós-graduada em <strong className="font-semibold text-white">Nutrição Clínica: Metabolismo, Prática e Terapia Nutricional</strong>. Meu propósito é mostrar que dá para cuidar da saúde com ciência, sem terrorismo nutricional e sem abrir mão do prazer de comer.
+              <p className="text-sm sm:text-base text-brand-aveia/85 leading-relaxed mb-4 font-light">
+                Dieta não precisa ser sofrimento, e comida não é sua inimiga. Sou nutricionista, pós-graduada em <strong className="font-semibold text-white">Nutrição Clínica: Metabolismo, Prática e Terapia Nutricional</strong>, e acredito que cuidar da saúde vai muito além de seguir uma lista de alimentos permitidos ou proibidos.
               </p>
 
-              {/* Lista dos 4 Pilares da Ajuda (Com cores equilibradas) */}
-              <div className="mb-8">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#c4b818] mb-4">
-                  Quero ajudar você a:
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/10 border border-white/15 hover:border-[#c4b818] transition-colors">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#c4b818] shrink-0" />
-                    <span className="text-sm font-medium text-white">
-                      Emagrecer de forma sustentável, sem efeito sanfona
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/10 border border-white/15 hover:border-[#48679d] transition-colors">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#48679d] shrink-0" />
-                    <span className="text-sm font-medium text-white">
-                      Controlar exames alterados (glicemia, colesterol, pressão)
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/10 border border-white/15 hover:border-[#eea4c2] transition-colors">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#eea4c2] shrink-0" />
-                    <span className="text-sm font-medium text-white">
-                      Melhorar intolerâncias e o conforto intestinal
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/10 border border-white/15 hover:border-[#e85900] transition-colors">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#e85900] shrink-0" />
-                    <span className="text-sm font-medium text-white">
-                      Ter uma alimentação possível na rotina real
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <p className="text-sm sm:text-base text-brand-aveia/85 leading-relaxed mb-4 font-light">
+                Meu trabalho é unir ciência e acolhimento para entender suas necessidades, seus objetivos e sua rotina, construindo estratégias nutricionais que façam sentido na vida real.
+              </p>
+
+              <p className="text-sm sm:text-base text-brand-aveia/85 leading-relaxed mb-4 font-light">
+                Quero ajudar você a desenvolver uma relação mais leve com a alimentação, compreender suas escolhas e cuidar da sua saúde sem culpa, medo ou fórmulas prontas.
+              </p>
+
+              <p className="text-base sm:text-lg text-brand-carambola font-editorial-italic font-normal mb-8">
+                Porque comer bem também deve ser prazeroso.
+              </p>
 
               {/* Bloco de Posicionamento Lindo Preservado */}
               <div className="pt-6 border-t border-white/10 mb-8">
-                <div className="inline-block text-xs font-bold uppercase tracking-widest text-[#c4b818] mb-2">
+                <div className="inline-block text-xs font-bold uppercase tracking-widest text-brand-carambola mb-2">
                   Nutrição Clínica & Vida Real
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl md:text-4xl text-[#efe9d2] font-editorial-serif leading-[1.15]">
+                <h3 className="text-2xl sm:text-3xl md:text-4xl text-brand-aveia font-editorial-serif leading-[1.15]">
                   Nutrição personalizada para quem quer{' '}
-                  <span className="font-editorial-italic text-[#eea4c2]">
+                  <span className="font-editorial-italic text-brand-goiaba">
                     fazer as pazes com a comida
                   </span>
                 </h3>
@@ -473,7 +456,7 @@ export function LandingPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition-all border border-white/20"
                 >
-                  <InstagramIcon size={18} className="text-[#eea4c2]" />
+                  <InstagramIcon size={18} className="text-brand-goiaba" />
                   @aluizanutri
                 </a>
               </div>
@@ -483,9 +466,9 @@ export function LandingPage() {
       </section>
 
       {/* ====================================================================
-          4. SEÇÃO "A ABORDAGEM" / PILARES (FUNDO AZUL MIRTILO #48679D)
+          4. SEÇÃO "COMO POSSO AJUDAR" / ÁREAS DE ATUAÇÃO CLÍNICA
           ==================================================================== */}
-      <section id="abordagem" className="py-24 md:py-32 bg-[#48679d] text-white relative">
+      <section id="abordagem" className="pt-12 sm:pt-16 md:pt-20 pb-16 sm:pb-20 md:pb-24 bg-brand-mirtilo text-white relative">
         <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
           {/* Título de Alto Contraste Editorial */}
           <motion.div
@@ -493,88 +476,142 @@ export function LandingPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="mb-16 md:mb-20 max-w-2xl mx-auto"
+            className="mb-8 sm:mb-10 md:mb-12 max-w-3xl mx-auto"
           >
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#c4b818] mb-3">
-              O Método na Prática
+            <p className="text-xs font-semibold tracking-widest uppercase text-brand-carambola mb-2 sm:mb-3">
+              Como posso ajudar
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-editorial-serif text-white">
-              a abordagem{' '}
-              <span className="font-editorial-italic text-[#eea4c2]">
-                ana luiza ribeiro
+              Um cuidado nutricional para{' '}
+              <span className="font-editorial-italic text-brand-goiaba">
+                cada fase da sua saúde.
               </span>
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed font-light">
-              Três fundamentos que garantem resultados consistentes para sua saúde sem abrir mão da sua identidade.
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base text-white/85 leading-relaxed font-light">
+              A alimentação participa de diferentes aspectos da saúde. Meu atendimento considera suas necessidades clínicas, seus objetivos e o momento que você está vivendo.
             </p>
           </motion.div>
 
-          {/* Grid dos 3 Pilares com Cards em Aveia e Tipografia Colorida */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-8 max-w-5xl mx-auto">
-            {/* Pilar 1 - Card Aveia com acento Oliva */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="flex flex-col items-center text-center p-8 rounded-3xl bg-[#efe9d2] text-[#284d2c] shadow-lg hover:-translate-y-1.5 transition-all duration-300 border border-white/40 group"
-            >
-              <div className="w-12 h-12 rounded-2xl bg-[#5e6b1e]/15 text-[#5e6b1e] flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-[#5e6b1e] group-hover:text-white transition-all duration-300">
-                <Sparkles className="w-6 h-6" />
-              </div>
-              <h3 className="text-2xl font-editorial-serif text-[#5e6b1e] mb-3">
-                Mais Disposição
-              </h3>
-              <p className="text-sm text-[#284d2c]/80 leading-relaxed font-normal">
-                Ajuste fino de micronutrientes e combinação glicêmica para você acordar com vitalidade e render durante todo o dia.
-              </p>
-            </motion.div>
+          {/* Layout Pirâmide Invertida: 3 cards na primeira linha, 2 cards centralizados na segunda linha */}
+          <div className="max-w-6xl mx-auto space-y-6 text-left">
+            {/* Linha 1: 3 Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Card 1 - Emagrecimento e obesidade */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="p-7 sm:p-8 rounded-3xl bg-brand-aveia text-brand-couve shadow-lg hover:-translate-y-1.5 transition-all duration-300 border border-white/40 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-2xl bg-brand-oliva/15 text-brand-oliva flex items-center justify-center mb-5">
+                    <Scale className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-editorial-serif text-brand-oliva mb-3 pb-2 border-b-2 border-brand-oliva/30">
+                    Emagrecimento e obesidade
+                  </h3>
+                  <p className="text-sm text-brand-couve/80 leading-relaxed font-normal">
+                    Estratégias nutricionais individualizadas, com foco na saúde metabólica, preservação da massa muscular e mudanças sustentáveis.
+                  </p>
+                </div>
+              </motion.div>
 
-            {/* Pilar 2 - Card Aveia com acento Mexerica / Laranja */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex flex-col items-center text-center p-8 rounded-3xl bg-[#efe9d2] text-[#284d2c] shadow-lg hover:-translate-y-1.5 transition-all duration-300 border border-white/40 group"
-            >
-              <div className="w-12 h-12 rounded-2xl bg-[#e85900]/15 text-[#e85900] flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-[#e85900] group-hover:text-white transition-all duration-300">
-                <Heart className="w-6 h-6" />
-              </div>
-              <h3 className="text-2xl font-editorial-serif text-[#e85900] mb-3">
-                Zero Restrição Severa
-              </h3>
-              <p className="text-sm text-[#284d2c]/80 leading-relaxed font-normal">
-                Coma o que você gosta através de substituições inteligentes. Sem culpa em jantares de família ou reuniões com amigos.
-              </p>
-            </motion.div>
+              {/* Card 2 - Saúde metabólica e diabetes */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="p-7 sm:p-8 rounded-3xl bg-brand-aveia text-brand-couve shadow-lg hover:-translate-y-1.5 transition-all duration-300 border border-white/40 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-2xl bg-brand-mirtilo/15 text-brand-mirtilo flex items-center justify-center mb-5">
+                    <Activity className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-editorial-serif text-brand-mirtilo mb-3 pb-2 border-b-2 border-brand-mirtilo/30">
+                    Saúde metabólica e diabetes
+                  </h3>
+                  <p className="text-sm text-brand-couve/80 leading-relaxed font-normal">
+                    Cuidado nutricional voltado ao controle metabólico, prevenção de complicações e melhora da qualidade de vida.
+                  </p>
+                </div>
+              </motion.div>
 
-            {/* Pilar 3 - Card Aveia com acento Rosa Goiaba */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-col items-center text-center p-8 rounded-3xl bg-[#efe9d2] text-[#284d2c] shadow-lg hover:-translate-y-1.5 transition-all duration-300 border border-white/40 group"
-            >
-              <div className="w-12 h-12 rounded-2xl bg-[#eea4c2]/35 text-[#284d2c] flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-[#eea4c2] transition-all duration-300">
-                <Activity className="w-6 h-6" />
-              </div>
-              <h3 className="text-2xl font-editorial-serif text-[#48679d] mb-3">
-                Conforto & Saúde
-              </h3>
-              <p className="text-sm text-[#284d2c]/80 leading-relaxed font-normal">
-                Cuidado dedicado à saúde intestinal, digestão silenciosa e melhora direta dos marcadores laboratoriais em cada retorno.
-              </p>
-            </motion.div>
+              {/* Card 3 - Saúde da mulher */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="p-7 sm:p-8 rounded-3xl bg-brand-aveia text-brand-couve shadow-lg hover:-translate-y-1.5 transition-all duration-300 border border-white/40 flex flex-col justify-between md:col-span-2 lg:col-span-1"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-2xl bg-brand-goiaba/35 text-brand-couve flex items-center justify-center mb-5">
+                    <Heart className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-editorial-serif text-brand-couve mb-3 pb-2 border-b-2 border-brand-goiaba">
+                    Saúde da mulher
+                  </h3>
+                  <p className="text-sm text-brand-couve/80 leading-relaxed font-normal">
+                    Orientação nutricional considerando diferentes fases da vida e necessidades como SOP e menopausa.
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Linha 2: 2 Cards Centralizados (mesma largura/tamanho da linha de cima) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              {/* Card 4 - Reeducação alimentar e comportamento alimentar */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="p-7 sm:p-8 rounded-3xl bg-brand-aveia text-brand-couve shadow-lg hover:-translate-y-1.5 transition-all duration-300 border border-white/40 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-2xl bg-brand-mexerica/15 text-brand-mexerica flex items-center justify-center mb-5">
+                    <Sparkles className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-editorial-serif text-brand-mexerica mb-3 pb-2 border-b-2 border-brand-mexerica/30">
+                    Reeducação alimentar e comportamento alimentar
+                  </h3>
+                  <p className="text-sm text-brand-couve/80 leading-relaxed font-normal">
+                    Construção de uma relação mais equilibrada com a comida, sem terrorismo nutricional e restrições desnecessárias.
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Card 5 - Nutrição em tratamentos para obesidade */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="p-7 sm:p-8 rounded-3xl bg-brand-aveia text-brand-couve shadow-lg hover:-translate-y-1.5 transition-all duration-300 border border-white/40 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-12 h-12 rounded-2xl bg-brand-carambola/25 text-brand-couve flex items-center justify-center mb-5">
+                    <Activity className="w-6 h-6 text-brand-couve" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-editorial-serif text-brand-couve mb-3 pb-2 border-b-2 border-brand-carambola">
+                    Nutrição em tratamentos para obesidade
+                  </h3>
+                  <p className="text-sm text-brand-couve/80 leading-relaxed font-normal">
+                    Acompanhamento nutricional de pessoas que utilizam medicamentos para o tratamento da obesidade, considerando ingestão alimentar, adequação nutricional e preservação muscular.
+                  </p>
+                </div>
+              </motion.div>
+            </div>
           </div>
 
-          <div className="mt-14">
+          <div className="mt-10 sm:mt-12">
             <a
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#c4b818] text-[#284d2c] font-bold text-sm hover:bg-[#d8cc1c] transition-all shadow-lg hover:scale-105"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-brand-carambola text-brand-couve font-bold text-sm hover:bg-[#d8cc1c] transition-all shadow-lg hover:scale-105"
             >
               <CalendarCheck className="w-4 h-4" />
               Agendar Avaliação Inicial
@@ -584,137 +621,161 @@ export function LandingPage() {
       </section>
 
       {/* ====================================================================
-          5. SEÇÃO "COMO FUNCIONA / ROTINA NO PLANO" (FUNDO CREME CLARO BOUTIQUE)
+          5. SEÇÃO "COMO FUNCIONA / ROTINA NO PLANO" (FUNDO CREME CLARO BOUTIQUE COM AMBIENTAÇÃO EDITORIAL)
           ==================================================================== */}
-      <section id="servicos" className="py-24 md:py-32 bg-[#FAF8F2] relative overflow-hidden">
-        {/* Adesivo Decorativo Sutil de Fundo */}
-        <div className="absolute -top-12 -right-12 w-48 h-48 opacity-10 pointer-events-none select-none rotate-12">
+      <section id="servicos" className="py-24 md:py-32 bg-brand-creme relative overflow-hidden">
+        {/* Adesivos Decorativos Oficiais da Marca no Fundo */}
+        <div className="absolute -top-10 -right-10 w-52 h-52 opacity-25 pointer-events-none select-none rotate-12">
           <img
             src="/assets/v2/stickers/adesivo_1.png"
             alt=""
             className="w-full h-full object-contain"
           />
         </div>
+        <div className="absolute -bottom-16 -left-16 w-56 h-56 opacity-20 pointer-events-none select-none -rotate-12">
+          <img
+            src="/assets/v2/stickers/adesivo_4.png"
+            alt=""
+            className="w-full h-full object-contain"
+          />
+        </div>
 
         <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#5e6b1e] mb-2 block">
+          <div className="text-center max-w-4xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-oliva/10 text-brand-oliva text-xs font-bold tracking-widest uppercase mb-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-oliva" />
               Passo a Passo
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-editorial-serif text-[#284d2c]">
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-editorial-serif text-brand-couve whitespace-normal sm:whitespace-nowrap">
               Sua rotina também{' '}
-              <span className="font-editorial-italic text-[#5e6b1e]">
+              <span className="font-editorial-italic text-brand-oliva">
                 entra no plano
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#284d2c]/75 mt-4 leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-brand-couve/75 mt-4 leading-relaxed font-normal max-w-2xl mx-auto">
               Cada etapa do acompanhamento é desenhada para tornar o processo leve, aplicável e livre de complicação.
             </p>
           </div>
 
-          {/* Cards de Etapas com cantos arredondados boutique & badges */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Etapa 1 */}
+          {/* Cards de Etapas Redesenhados: Fundo Aveia Suave, Destaques da Paleta e Ícones com Contraste Perfeito */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+            {/* Etapa 1 - Oliva/Couve */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="bg-white p-7 sm:p-8 rounded-3xl border border-[#284d2c]/10 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group"
+              className="bg-brand-aveia/60 rounded-3xl p-7 sm:p-8 border border-brand-couve/15 shadow-sm hover:shadow-xl hover:bg-white transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-13 h-13 rounded-2xl bg-[#5e6b1e]/10 text-[#5e6b1e] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#5e6b1e] group-hover:text-[#efe9d2] transition-all duration-300 p-3">
-                    <Scale className="w-6 h-6" />
+                  <div className="w-14 h-14 rounded-2xl bg-brand-oliva text-white flex items-center justify-center shadow-md group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                    <Scale className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-xs font-bold tracking-widest uppercase text-[#5e6b1e] bg-[#efe9d2]/80 px-3 py-1 rounded-full">
-                    Passo 01
+                  <span className="text-xs font-bold tracking-widest uppercase text-brand-oliva bg-white px-3 py-1.5 rounded-full border border-brand-oliva/20 shadow-xs">
+                    01
                   </span>
                 </div>
-                <h4 className="text-xl font-editorial-serif text-[#284d2c] mb-3 group-hover:text-[#5e6b1e] transition-colors">
+                <h4 className="text-2xl font-editorial-serif text-brand-couve mb-3 group-hover:text-brand-oliva transition-colors">
                   Anamnese Completa
                 </h4>
-                <p className="text-sm text-[#284d2c]/75 leading-relaxed font-light">
+                <p className="text-sm text-brand-couve/80 leading-relaxed font-normal">
                   Investigação clínica minuciosa: histórico de saúde, sinais e sintomas, exames recentes e sua relação emocional com os alimentos.
                 </p>
               </div>
+              <div className="pt-6 mt-4 border-t border-brand-couve/10 flex items-center justify-between text-xs font-semibold text-brand-oliva">
+                <span>Primeiro Contato</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-oliva" />
+              </div>
             </motion.div>
 
-            {/* Etapa 2 */}
+            {/* Etapa 2 - Mirtilo */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="bg-white p-7 sm:p-8 rounded-3xl border border-[#284d2c]/10 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group"
+              className="bg-brand-aveia/60 rounded-3xl p-7 sm:p-8 border border-brand-couve/15 shadow-sm hover:shadow-xl hover:bg-white transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-13 h-13 rounded-2xl bg-[#48679d]/10 text-[#48679d] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#48679d] group-hover:text-white transition-all duration-300 p-3">
-                    <Activity className="w-6 h-6" />
+                  <div className="w-14 h-14 rounded-2xl bg-brand-mirtilo text-white flex items-center justify-center shadow-md group-hover:scale-110 group-hover:-rotate-3 transition-all duration-300">
+                    <Activity className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-xs font-bold tracking-widest uppercase text-[#48679d] bg-[#48679d]/10 px-3 py-1 rounded-full">
-                    Passo 02
+                  <span className="text-xs font-bold tracking-widest uppercase text-brand-mirtilo bg-white px-3 py-1.5 rounded-full border border-brand-mirtilo/20 shadow-xs">
+                    02
                   </span>
                 </div>
-                <h4 className="text-xl font-editorial-serif text-[#284d2c] mb-3 group-hover:text-[#48679d] transition-colors">
+                <h4 className="text-2xl font-editorial-serif text-brand-couve mb-3 group-hover:text-brand-mirtilo transition-colors">
                   Plano Sob Medida
                 </h4>
-                <p className="text-sm text-[#284d2c]/75 leading-relaxed font-light">
+                <p className="text-sm text-brand-couve/80 leading-relaxed font-normal">
                   Cardápio construído de acordo com sua rotina, preferências, disponibilidade de cozinhar e orçamento familiar.
                 </p>
               </div>
+              <div className="pt-6 mt-4 border-t border-brand-couve/10 flex items-center justify-between text-xs font-semibold text-brand-mirtilo">
+                <span>Construção Conjunta</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-mirtilo" />
+              </div>
             </motion.div>
 
-            {/* Etapa 3 */}
+            {/* Etapa 3 - Mexerica */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="bg-white p-7 sm:p-8 rounded-3xl border border-[#284d2c]/10 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group"
+              className="bg-brand-aveia/60 rounded-3xl p-7 sm:p-8 border border-brand-couve/15 shadow-sm hover:shadow-xl hover:bg-white transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-13 h-13 rounded-2xl bg-[#e85900]/10 text-[#e85900] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#e85900] group-hover:text-white transition-all duration-300 p-3">
-                    <Sparkles className="w-6 h-6" />
+                  <div className="w-14 h-14 rounded-2xl bg-brand-mexerica text-white flex items-center justify-center shadow-md group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                    <Sparkles className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-xs font-bold tracking-widest uppercase text-[#e85900] bg-[#e85900]/10 px-3 py-1 rounded-full">
-                    Passo 03
+                  <span className="text-xs font-bold tracking-widest uppercase text-brand-mexerica bg-white px-3 py-1.5 rounded-full border border-brand-mexerica/20 shadow-xs">
+                    03
                   </span>
                 </div>
-                <h4 className="text-xl font-editorial-serif text-[#284d2c] mb-3 group-hover:text-[#e85900] transition-colors">
-                  Guia de Substituições
+                <h4 className="text-2xl font-editorial-serif text-brand-couve mb-3 group-hover:text-brand-mexerica transition-colors">
+                  Guia Prático
                 </h4>
-                <p className="text-sm text-[#284d2c]/75 leading-relaxed font-light">
-                  Tabela prática para variar opções em restaurantes, viagens e imprevistos do dia a dia sem sair do foco.
+                <p className="text-sm text-brand-couve/80 leading-relaxed font-normal">
+                  Tabela prática de substituições para você variar opções em restaurantes, viagens e imprevistos sem sair do foco.
                 </p>
+              </div>
+              <div className="pt-6 mt-4 border-t border-brand-couve/10 flex items-center justify-between text-xs font-semibold text-brand-mexerica">
+                <span>Autonomia Real</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-mexerica" />
               </div>
             </motion.div>
 
-            {/* Etapa 4 */}
+            {/* Etapa 4 - Goiaba */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="bg-white p-7 sm:p-8 rounded-3xl border border-[#284d2c]/10 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group"
+              className="bg-brand-aveia/60 rounded-3xl p-7 sm:p-8 border border-brand-couve/15 shadow-sm hover:shadow-xl hover:bg-white transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-13 h-13 rounded-2xl bg-[#eea4c2]/20 text-[#284d2c] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#eea4c2] transition-all duration-300 p-3">
-                    <Heart className="w-6 h-6 text-[#284d2c]" />
+                  <div className="w-14 h-14 rounded-2xl bg-brand-goiaba text-brand-couve flex items-center justify-center shadow-md group-hover:scale-110 group-hover:-rotate-3 transition-all duration-300">
+                    <Heart className="w-7 h-7 text-brand-couve" />
                   </div>
-                  <span className="text-xs font-bold tracking-widest uppercase text-[#284d2c] bg-[#eea4c2]/25 px-3 py-1 rounded-full">
-                    Passo 04
+                  <span className="text-xs font-bold tracking-widest uppercase text-brand-couve bg-white px-3 py-1.5 rounded-full border border-brand-goiaba/40 shadow-xs">
+                    04
                   </span>
                 </div>
-                <h4 className="text-xl font-editorial-serif text-[#284d2c] mb-3 group-hover:text-[#e85900] transition-colors">
+                <h4 className="text-2xl font-editorial-serif text-brand-couve mb-3 group-hover:text-brand-couve transition-colors">
                   Suporte Contínuo
                 </h4>
-                <p className="text-sm text-[#284d2c]/75 leading-relaxed font-light">
+                <p className="text-sm text-brand-couve/80 leading-relaxed font-normal">
                   Canal aberto via WhatsApp para esclarecer dúvidas de rótulos no supermercado e adaptar detalhes semana a semana.
                 </p>
+              </div>
+              <div className="pt-6 mt-4 border-t border-brand-couve/10 flex items-center justify-between text-xs font-semibold text-brand-couve">
+                <span>Acompanhamento Próximo</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-goiaba" />
               </div>
             </motion.div>
           </div>
@@ -724,7 +785,7 @@ export function LandingPage() {
       {/* ====================================================================
           6. SEÇÃO "PLANOS & MODALIDADES" (CARDS BOUTIQUE COM ADESIVOS OFICIAIS)
           ==================================================================== */}
-      <section id="planos" className="py-24 md:py-32 bg-[#efe9d2] relative overflow-hidden">
+      <section id="planos" className="py-24 md:py-32 bg-brand-aveia relative overflow-hidden">
         {/* Adesivo Decorativo Sutil de Fundo */}
         <div className="absolute -bottom-10 -left-10 w-52 h-52 opacity-15 pointer-events-none select-none -rotate-12">
           <img
@@ -735,58 +796,63 @@ export function LandingPage() {
         </div>
 
         <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#5e6b1e] mb-2 block">
+          <div className="text-center max-w-4xl mx-auto mb-16">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-oliva mb-2 block">
               Investimento no seu Bem-Estar
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-editorial-serif text-[#284d2c]">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-editorial-serif text-brand-couve whitespace-normal sm:whitespace-nowrap">
               Escolha a modalidade{' '}
-              <span className="font-editorial-italic text-[#e85900]">
+              <span className="font-editorial-italic text-brand-mexerica">
                 ideal para você
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#284d2c]/75 mt-3 font-normal">
+            <p className="text-sm sm:text-base text-brand-couve/75 mt-3 font-normal max-w-2xl mx-auto">
               Planos pensados para diferentes momentos e necessidades da sua jornada nutricional.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch">
-            {/* Card 1: Consulta Avulsa */}
+          {/* Grid Bento Box 3 Colunas: Card 1 e 2 em cima, Card Social embaixo deles, Card 3 estendido na direita */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            {/* Card 1: Consulta nutricional individual (Verde Couve Escuro Oficial #284D2C) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="bg-white rounded-3xl p-8 border border-[#284d2c]/10 shadow-sm flex flex-col justify-between hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative"
+              className="bg-brand-couve text-white rounded-3xl p-7 lg:p-8 shadow-xl flex flex-col justify-between hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative border border-white/20"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#5e6b1e] bg-[#efe9d2] px-3.5 py-1 rounded-full">
-                    Pontual
+                  <span className="text-xs font-bold uppercase tracking-wider text-brand-couve bg-white px-3.5 py-1 rounded-full">
+                    Individual
                   </span>
                 </div>
-                <h3 className="text-2xl font-editorial-serif text-[#284d2c] mb-2">
-                  Consulta Individual
+                <h3 className="text-xl sm:text-2xl font-editorial-serif text-white mb-2">
+                  Consulta nutricional individual
                 </h3>
-                <p className="text-xs text-[#284d2c]/70 mb-6 leading-relaxed">
-                  Ideal para avaliação inicial, alinhamento de conduta ou ajustes em rotinas pré-existentes.
+                <p className="text-sm text-white/85 font-normal mb-6 leading-relaxed">
+                  Indicado para: quem deseja uma orientação nutricional individual, sem contratação de retornos.
                 </p>
-                <div className="space-y-3.5 text-xs text-[#284d2c]/85">
+                <div className="space-y-3 text-sm text-white">
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>Consulta completa de 1h30</span>
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span>Consulta individual de 50 a 60 minutos</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>Plano alimentar em até 48h</span>
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span>Avaliação e anamnese nutricional</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>30 dias de suporte via WhatsApp</span>
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span>Elaboração de plano alimentar individualizado</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>Presencial ou Online</span>
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span>Entrega do plano em até 3 dias úteis</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span>Suporte para dúvidas por 7 dias após a entrega</span>
                   </div>
                 </div>
               </div>
@@ -795,20 +861,79 @@ export function LandingPage() {
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-pill-outline w-full text-center text-xs block py-3.5"
+                  className="w-full text-center text-sm block py-3.5 rounded-full bg-white hover:bg-brand-aveia text-brand-couve font-bold transition-all shadow-md hover:shadow-lg hover:scale-[1.02]"
                 >
                   Saber Valores
                 </a>
               </div>
             </motion.div>
 
-            {/* Card 2: Combo Acompanhamento (Destaque com Adesivo Oficial) */}
+            {/* Card 2: Consulta + retorno (Azul Mirtilo Oficial #48679D) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="bg-white rounded-3xl p-8 border-2 border-[#5e6b1e] shadow-2xl relative flex flex-col justify-between hover:scale-[1.02] transition-all duration-300 lg:-translate-y-2"
+              className="bg-brand-mirtilo text-white rounded-3xl p-7 lg:p-8 shadow-xl flex flex-col justify-between hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative border border-white/20"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-bold uppercase tracking-wider text-brand-mirtilo bg-white px-3.5 py-1 rounded-full">
+                    Com Retorno
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-editorial-serif text-white mb-2">
+                  Consulta + retorno
+                </h3>
+                <p className="text-sm text-white/85 font-normal mb-6 leading-relaxed">
+                  Indicado para: quem deseja avaliar a adaptação ao plano alimentar e discutir possíveis ajustes no retorno.
+                </p>
+                <div className="space-y-3 text-sm text-white">
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-brand-goiaba shrink-0 mt-0.5" />
+                    <span>Consulta nutricional individual</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-brand-goiaba shrink-0 mt-0.5" />
+                    <span>Avaliação nutricional</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-brand-goiaba shrink-0 mt-0.5" />
+                    <span>Plano alimentar individualizado</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-brand-goiaba shrink-0 mt-0.5" />
+                    <span>Entrega do plano em até 3 dias úteis</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-brand-goiaba shrink-0 mt-0.5" />
+                    <span><strong>1 retorno em até 45 dias</strong> após a consulta</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-brand-goiaba shrink-0 mt-0.5" />
+                    <span>Suporte para dúvidas por 7 dias após a entrega</span>
+                  </div>
+                </div>
+              </div>
+              <div className="pt-8">
+                <a
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full text-center text-sm block py-3.5 rounded-full bg-white hover:bg-brand-aveia text-brand-mirtilo font-bold transition-all shadow-md hover:shadow-lg hover:scale-[1.02]"
+                >
+                  Saber Valores
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Card 3: Acompanhamento nutricional (Laranja Mexerica Solar #E85900 - Destaque Máximo - Em desktop fica na coluna da direita com row-span-2) */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="lg:row-span-2 lg:col-start-3 lg:row-start-1 bg-brand-mexerica text-white rounded-3xl p-7 lg:p-8 shadow-2xl relative flex flex-col justify-between hover:scale-[1.01] transition-all duration-300 border-2 border-white/40"
             >
               {/* Adesivo Oficial 3 como Selo Estilizado no Topo Direito */}
               <div className="absolute -top-6 -right-4 w-20 h-20 md:w-24 md:h-24 pointer-events-none drop-shadow-md z-20 rotate-6">
@@ -820,31 +945,51 @@ export function LandingPage() {
               </div>
 
               <div>
-                <div className="inline-block bg-[#5e6b1e] text-[#efe9d2] text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm mb-4">
-                  ★ Mais Escolhido
+                <div className="inline-block bg-white text-brand-mexerica text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm mb-4">
+                  ★ Mais Completo
                 </div>
-                <h3 className="text-2xl font-editorial-serif text-[#284d2c] mb-2">
-                  Plano Bimestral
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-editorial-serif text-white mb-2">
+                  Acompanhamento nutricional
                 </h3>
-                <p className="text-xs text-[#284d2c]/70 mb-6 leading-relaxed">
-                  Para quem deseja construir novos hábitos com acompanhamento próximo, reavaliação e ajustes contínuos.
+                <p className="text-sm text-white/85 font-normal mb-6 leading-relaxed">
+                  Indicado para: quem deseja um acompanhamento mais próximo, com oportunidades de reavaliar e adaptar as estratégias nutricionais.
                 </p>
-                <div className="space-y-3.5 text-xs text-[#284d2c]/85">
+                <div className="space-y-3.5 text-sm text-white">
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span><strong>2 consultas completas</strong></span>
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span>Consulta nutricional inicial</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>Ajustes periódicos de conduta</span>
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span>Avaliação e plano alimentar individualizado</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span><strong>60 dias de suporte contínuo</strong></span>
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span>Entrega do plano em até 3 dias úteis</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>E-book exclusivo de receitas</span>
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span><strong>1º retorno em até 45 dias</strong> após a inicial</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span><strong>2º retorno em até 45 dias</strong> após o primeiro</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span><strong>Suporte via WhatsApp</strong> durante o período contratado</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span>Check-in no período contratado</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span>Materiais educativos conforme a necessidade</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-5 h-5 text-brand-carambola shrink-0 mt-0.5" />
+                    <span>Reavaliação e ajustes nutricionais contínuos</span>
                   </div>
                 </div>
               </div>
@@ -853,119 +998,72 @@ export function LandingPage() {
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-pill-primary w-full text-center text-xs block py-3.5 shadow-md hover:shadow-lg"
+                  className="w-full text-center text-sm block py-4 rounded-full bg-white hover:bg-brand-aveia text-brand-mexerica font-bold transition-all shadow-lg hover:shadow-xl hover:scale-[1.02]"
                 >
                   Garantir Vaga
                 </a>
               </div>
             </motion.div>
 
-            {/* Card 3: Programa Premium Semestral */}
+            {/* Bloco Exclusivo do Projeto Social (Rosa Goiaba Oficial #EEA4C2) - Ocupa as 2 colunas abaixo do Card 1 e 2 */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="bg-white rounded-3xl p-8 border border-[#284d2c]/10 shadow-sm flex flex-col justify-between hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative"
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-2 bg-brand-goiaba text-white rounded-3xl p-7 lg:p-8 shadow-xl border border-white/40 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#48679d] bg-[#48679d]/10 px-3.5 py-1 rounded-full">
-                    Transformação
-                  </span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/20 mb-5">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-brand-couve bg-white px-3.5 py-1 rounded-full font-semibold inline-block mb-2 shadow-xs">
+                      Projeto Social
+                    </span>
+                    <h3 className="text-2xl font-editorial-serif text-white">
+                      Nutrição também deve ser acessível.
+                    </h3>
+                  </div>
+                  <a
+                    href={WHATSAPP_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="self-start sm:self-center text-center text-xs sm:text-sm py-2.5 px-5 rounded-full bg-white hover:bg-brand-aveia text-brand-couve font-bold transition-all shadow-md hover:shadow-lg hover:scale-105 shrink-0"
+                  >
+                    Consultar Vagas Sociais
+                  </a>
                 </div>
-                <h3 className="text-2xl font-editorial-serif text-[#284d2c] mb-2">
-                  Plano Semestral
-                </h3>
-                <p className="text-xs text-[#284d2c]/70 mb-6 leading-relaxed">
-                  Acompanhamento aprofundado para patologias, resistência insulínica e emagrecimento definitivo.
-                </p>
-                <div className="space-y-3.5 text-xs text-[#284d2c]/85">
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span><strong>6 consultas</strong> (1 por mês)</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>Análise contínua de exames de sangue</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>Acesso WhatsApp com canal prioritário</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>Planejamentos atualizados por etapa</span>
-                  </div>
-                </div>
-              </div>
-              <div className="pt-8">
-                <a
-                  href={WHATSAPP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-pill-outline w-full text-center text-xs block py-3.5"
-                >
-                  Saber Valores
-                </a>
-              </div>
-            </motion.div>
 
-            {/* Card 4: Projeto Social (Com Adesivo Oficial 4) */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="bg-white rounded-3xl p-8 border border-[#284d2c]/10 shadow-sm flex flex-col justify-between hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#284d2c] bg-[#eea4c2]/30 px-3.5 py-1 rounded-full font-semibold">
-                    Acesso & Cuidado
-                  </span>
-                  <div className="w-8 h-8 opacity-80">
-                    <img
-                      src="/assets/v2/stickers/adesivo_4.png"
-                      alt="Cuidado"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                </div>
-                <h3 className="text-2xl font-editorial-serif text-[#284d2c] mb-2">
-                  Atendimento Social
-                </h3>
-                <p className="text-xs text-[#284d2c]/70 mb-6 leading-relaxed">
-                  Vagas sociais mensais dedicadas a pessoas que necessitam de suporte clínico especializado.
+                <p className="text-sm text-white/95 leading-relaxed font-normal mb-5">
+                  O cuidado nutricional não deveria ser um privilégio. Por isso, criei uma iniciativa com atendimentos a valor social, para ampliar o acesso à orientação nutricional e incentivar hábitos mais saudáveis.
                 </p>
-                <div className="space-y-3.5 text-xs text-[#284d2c]/85">
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>Mesmo rigor técnico e acolhimento</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>Valor social acessível</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>Presencial ou Online</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#5e6b1e] shrink-0 mt-0.5" />
-                    <span>Vagas limitadas por mês</span>
+
+                <div>
+                  <h4 className="text-sm font-bold uppercase tracking-wider text-white/90 mb-3">
+                    Atendimento nutricional social:
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-white/95 font-medium">
+                    <div className="flex items-center gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-brand-mirtilo shrink-0" />
+                      <span>Atendimento individual de 30 minutos</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-brand-mirtilo shrink-0" />
+                      <span>Avaliação nutricional essencial</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-brand-mirtilo shrink-0" />
+                      <span>Orientações nutricionais personalizadas</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <CheckCircle2 className="w-5 h-5 text-brand-mirtilo shrink-0" />
+                      <span>Dúvidas por até 3 dias úteis</span>
+                    </div>
+                    <div className="flex items-center gap-2.5 sm:col-span-2 text-white font-bold">
+                      <span className="w-2 h-2 rounded-full bg-brand-mirtilo shrink-0" />
+                      <span>Vagas limitadas, conforme disponibilidade</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="pt-8">
-                <a
-                  href={WHATSAPP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-pill-outline w-full text-center text-xs block py-3.5"
-                >
-                  Consultar Vagas
-                </a>
               </div>
             </motion.div>
           </div>
@@ -976,7 +1074,7 @@ export function LandingPage() {
           6.5. SEÇÃO EDITORIAL / FRASE CONCEITUAL & PROVA SOCIAL
           "Alimentação boa é aquela que cabe na sua rotina, no seu bolso e no seu coração"
           ==================================================================== */}
-      <section className="py-20 md:py-28 bg-[#284d2c] text-[#efe9d2] relative overflow-hidden">
+      <section className="py-20 md:py-28 bg-brand-couve text-brand-aveia relative overflow-hidden">
         {/* Elemento de Fundo Texturizado Suave */}
         <div className="absolute inset-0 opacity-5 pointer-events-none">
           <img
@@ -995,23 +1093,23 @@ export function LandingPage() {
             className="space-y-8"
           >
             {/* Ícone de Aspas Editorial */}
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#c4b818]/15 border border-[#c4b818]/30 text-[#c4b818]">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-carambola/15 border border-brand-carambola/30 text-brand-carambola">
               <span className="font-editorial-serif text-3xl leading-none">“</span>
             </div>
 
-            <blockquote className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-editorial-serif leading-[1.25] text-[#efe9d2] max-w-4xl mx-auto">
+            <blockquote className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-editorial-serif leading-[1.25] text-brand-aveia max-w-4xl mx-auto">
               Alimentação boa é aquela que cabe na sua{' '}
-              <span className="font-editorial-italic text-[#c4b818]">rotina</span>, no seu{' '}
-              <span className="font-editorial-italic text-[#eea4c2]">bolso</span> e no seu{' '}
-              <span className="font-editorial-italic text-[#e85900]">coração</span>.
+              <span className="font-editorial-italic text-brand-carambola">rotina</span>, no seu{' '}
+              <span className="font-editorial-italic text-brand-goiaba">bolso</span> e no seu{' '}
+              <span className="font-editorial-italic text-brand-mexerica">coração</span>.
             </blockquote>
 
             <div className="pt-4 flex flex-col items-center">
-              <div className="w-12 h-0.5 bg-[#c4b818]/50 mb-4" />
-              <p className="text-sm md:text-base font-semibold tracking-wider uppercase text-[#efe9d2]">
+              <div className="w-12 h-0.5 bg-brand-carambola/50 mb-4" />
+              <p className="text-sm md:text-base font-semibold tracking-wider uppercase text-brand-aveia">
                 Ana Luiza Ribeiro
               </p>
-              <p className="text-xs text-[#efe9d2]/70 font-light mt-1">
+              <p className="text-xs text-brand-aveia/70 font-light mt-1">
                 Nutricionista Clínica • CRN-9 38501
               </p>
             </div>
@@ -1022,16 +1120,16 @@ export function LandingPage() {
       {/* ====================================================================
           7. FAQ ACCORDION BOUTIQUE
           ==================================================================== */}
-      <section id="faq" className="py-24 md:py-32 bg-[#FAF8F2] relative">
+      <section id="faq" className="py-24 md:py-32 bg-brand-creme relative">
         <div className="max-w-4xl mx-auto px-6 md:px-12">
           <div className="text-center mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#5e6b1e] mb-2 block">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-oliva mb-2 block">
               Tire suas Dúvidas
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-editorial-serif text-[#284d2c]">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-editorial-serif text-brand-couve">
               Perguntas Frequentes
             </h2>
-            <p className="text-sm text-[#284d2c]/75 mt-3 max-w-lg mx-auto font-light">
+            <p className="text-sm text-brand-couve/75 mt-3 max-w-lg mx-auto font-light">
               Tudo o que você precisa saber sobre o formato das consultas, entrega do planejamento e suporte contínuo.
             </p>
           </div>
@@ -1048,8 +1146,8 @@ export function LandingPage() {
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
                   className={`bg-white rounded-3xl border transition-all duration-300 overflow-hidden ${
                     isOpen
-                      ? 'border-[#5e6b1e]/40 shadow-lg ring-1 ring-[#5e6b1e]/20'
-                      : 'border-[#284d2c]/10 shadow-sm hover:border-[#5e6b1e]/30 hover:shadow-md'
+                      ? 'border-brand-oliva/40 shadow-lg ring-1 ring-brand-oliva/20'
+                      : 'border-brand-couve/10 shadow-sm hover:border-brand-oliva/30 hover:shadow-md'
                   }`}
                 >
                   <button
@@ -1057,12 +1155,12 @@ export function LandingPage() {
                     className="w-full py-5 px-6 sm:px-8 text-left flex items-center justify-between gap-4 transition-colors"
                   >
                     <span className={`text-base sm:text-lg font-semibold transition-colors ${
-                      isOpen ? 'text-[#5e6b1e]' : 'text-[#284d2c]'
+                      isOpen ? 'text-brand-oliva' : 'text-brand-couve'
                     }`}>
                       {faq.q}
                     </span>
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
-                      isOpen ? 'bg-[#5e6b1e] text-[#efe9d2] rotate-180' : 'bg-[#efe9d2]/60 text-[#284d2c]'
+                      isOpen ? 'bg-brand-oliva text-brand-aveia rotate-180' : 'bg-brand-aveia/60 text-brand-couve'
                     }`}>
                       <ChevronDown className="w-4 h-4" />
                     </div>
@@ -1073,7 +1171,7 @@ export function LandingPage() {
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="px-6 sm:px-8 pb-6 text-sm text-[#284d2c]/80 leading-relaxed border-t border-[#efe9d2]/60 pt-4 font-light"
+                      className="px-6 sm:px-8 pb-6 text-sm text-brand-couve/80 leading-relaxed border-t border-brand-aveia/60 pt-4 font-light"
                     >
                       {faq.a}
                     </motion.div>
@@ -1088,7 +1186,7 @@ export function LandingPage() {
       {/* ====================================================================
           8. RODAPÉ DE ALTO PADRÃO BOUTIQUE (COUVE PROFUNDO #284D2C)
           ==================================================================== */}
-      <footer className="bg-[#284d2c] text-[#efe9d2] pt-20 pb-12 border-t border-[#284d2c] relative overflow-hidden">
+      <footer className="bg-brand-couve text-brand-aveia pt-20 pb-12 border-t border-brand-couve relative overflow-hidden">
         {/* Marca d'água decorativa sutil */}
         <div className="absolute -bottom-16 -right-16 w-80 h-80 opacity-5 pointer-events-none select-none">
           <img
@@ -1107,50 +1205,50 @@ export function LandingPage() {
                 alt="Ana Luiza Ribeiro"
                 className="h-10 md:h-12 w-auto object-contain"
               />
-              <p className="text-sm text-[#efe9d2]/75 leading-relaxed max-w-sm font-light">
+              <p className="text-sm text-brand-aveia/75 leading-relaxed max-w-sm font-light">
                 Nutrição clínica individualizada e baseada em evidências científicas. Cuidado humanizado para transformar sua relação com a comida.
               </p>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-[#c4b818] font-semibold tracking-wider uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#c4b818]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-brand-carambola font-semibold tracking-wider uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-carambola" />
                 Ana Luiza Ribeiro • CRN-9 38501
               </div>
             </div>
 
             {/* Coluna 2: Links Rápidos */}
             <div className="md:col-span-3 space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#efe9d2] mb-4">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-brand-aveia mb-4">
                 Navegação
               </h4>
-              <ul className="space-y-2.5 text-sm text-[#efe9d2]/75 font-light">
+              <ul className="space-y-2.5 text-sm text-brand-aveia/75 font-light">
                 <li>
-                  <a href="#sobre" className="hover:text-[#c4b818] transition-colors">
+                  <a href="#sobre" className="hover:text-brand-carambola transition-colors">
                     Sobre a Nutricionista
                   </a>
                 </li>
                 <li>
-                  <a href="#abordagem" className="hover:text-[#c4b818] transition-colors">
+                  <a href="#abordagem" className="hover:text-brand-carambola transition-colors">
                     A Abordagem Clínica
                   </a>
                 </li>
                 <li>
-                  <a href="#servicos" className="hover:text-[#c4b818] transition-colors">
+                  <a href="#servicos" className="hover:text-brand-carambola transition-colors">
                     Como Funciona
                   </a>
                 </li>
                 <li>
-                  <a href="#planos" className="hover:text-[#c4b818] transition-colors">
+                  <a href="#planos" className="hover:text-brand-carambola transition-colors">
                     Planos e Valores
                   </a>
                 </li>
                 <li>
-                  <a href="#faq" className="hover:text-[#c4b818] transition-colors">
+                  <a href="#faq" className="hover:text-brand-carambola transition-colors">
                     Dúvidas Frequentes
                   </a>
                 </li>
                 <li>
-                  <Link to="/ebooks" className="hover:text-[#c4b818] transition-colors inline-flex items-center gap-1.5">
+                  <Link to="/ebooks" className="hover:text-brand-carambola transition-colors inline-flex items-center gap-1.5">
                     <span>E-books & Receitas</span>
-                    <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-[#c4b818]/20 text-[#c4b818]">Novo</span>
+                    <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-brand-carambola/20 text-brand-carambola">Novo</span>
                   </Link>
                 </li>
               </ul>
@@ -1158,18 +1256,18 @@ export function LandingPage() {
 
             {/* Coluna 3: Atendimento e Redes */}
             <div className="md:col-span-4 space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-widest text-[#efe9d2] mb-4">
+              <h4 className="text-xs font-bold uppercase tracking-widest text-brand-aveia mb-4">
                 Atendimento
               </h4>
-              <p className="text-sm text-[#efe9d2]/75 font-light leading-relaxed">
-                Presencial em Belo Horizonte/MG e Online para todo o Brasil e Exterior por videochamada.
+              <p className="text-sm text-brand-aveia/75 font-light leading-relaxed">
+                Atendimento 100% Online para todo o Brasil e Exterior por videochamada.
               </p>
-              <div className="pt-4 flex items-center gap-3">
+              <div className="pt-4 flex flex-col items-start gap-2.5">
                 <a
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-[#c4b818] hover:text-[#284d2c] text-[#efe9d2] text-xs font-semibold transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-brand-carambola hover:text-brand-couve text-brand-aveia text-xs font-semibold transition-all duration-300 w-auto"
                   aria-label="WhatsApp"
                 >
                   <MessageCircle className="w-4 h-4" />
@@ -1179,7 +1277,7 @@ export function LandingPage() {
                   href="https://instagram.com/aluizanutri"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-[#eea4c2] hover:text-[#284d2c] text-[#efe9d2] text-xs font-semibold transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-brand-goiaba hover:text-brand-couve text-brand-aveia text-xs font-semibold transition-all duration-300 w-auto"
                   aria-label="Instagram"
                 >
                   <InstagramIcon size={16} />
@@ -1190,9 +1288,8 @@ export function LandingPage() {
           </div>
 
           {/* Linha Inferior Copyright */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#efe9d2]/60 gap-4">
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-aveia/60 gap-4">
             <p>© {new Date().getFullYear()} Ana Luiza Ribeiro. Todos os direitos reservados.</p>
-            <p className="font-light tracking-wide text-[#efe9d2]/50">Design Editorial Boutique v2</p>
           </div>
         </div>
       </footer>

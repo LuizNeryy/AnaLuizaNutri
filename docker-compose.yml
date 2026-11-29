@@ -1,0 +1,25 @@
+services:
+  # Serviço para Desenvolvimento (Hot Reload)
+  app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: analuiza-frontend-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+
+  # Serviço para Produção (Nginx servindo dist compilado)
+  app-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: analuiza-frontend-prod
+    ports:
+      - "8080:80"
+    environment:
+      - NODE_ENV=production
