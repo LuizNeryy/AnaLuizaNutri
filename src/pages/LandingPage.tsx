@@ -274,32 +274,40 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* Botões de Ação Hero */}
+            {/* Botões de Ação Hero com Microinterações */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.3 }}
               className="pt-2 sm:pt-0 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 w-full sm:w-auto relative z-20"
             >
-              <a
+              <motion.a
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-pill-primary w-full sm:w-auto text-base group justify-center shadow-lg hover:shadow-xl"
+                className="btn-pill-primary w-full sm:w-auto text-base group justify-center shadow-lg hover:shadow-2xl transition-shadow"
               >
-                <MessageCircle className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+                <MessageCircle className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />
                 Agendar Consulta no WhatsApp
-              </a>
-              <Link
-                to="/ebooks"
-                className="btn-pill-outline w-full sm:w-auto text-base justify-center bg-white/80 hover:bg-white"
+              </motion.a>
+              <motion.div
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                className="w-full sm:w-auto"
               >
-                <BookOpen className="w-4 h-4 text-brand-oliva" />
-                Conhecer E-books
-              </Link>
+                <Link
+                  to="/ebooks"
+                  className="btn-pill-outline w-full sm:w-auto text-base justify-center bg-white/80 hover:bg-white transition-colors"
+                >
+                  <BookOpen className="w-4 h-4 text-brand-oliva" />
+                  Conhecer E-books
+                </Link>
+              </motion.div>
             </motion.div>
 
-            {/* Micro-credenciais / Badges dos Pilares com Cores Sólidas da Marca */}
+            {/* Micro-credenciais / Badges dos Pilares com Animação Escalonada e Hover */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -307,25 +315,37 @@ export function LandingPage() {
               className="mt-8 sm:mt-10 pt-6 sm:pt-7 border-t border-brand-couve/10 flex flex-wrap items-center justify-center lg:justify-start gap-3 w-full"
             >
               {/* Badge 1: Verde Oliva sólido */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-oliva text-white shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-carambola" />
+              <motion.div
+                whileHover={{ scale: 1.06, y: -2 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-oliva text-white shadow-xs cursor-default select-none"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-carambola animate-pulse" />
                 <span className="text-xs font-semibold tracking-wide">100% Online</span>
                 <span className="text-[10px] text-white/80 font-light hidden sm:inline">• Brasil & Exterior</span>
-              </div>
+              </motion.div>
 
               {/* Badge 2: Mexerica Laranja sólido */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-mexerica text-white shadow-xs">
+              <motion.div
+                whileHover={{ scale: 1.06, y: -2 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-mexerica text-white shadow-xs cursor-default select-none"
+              >
                 <span className="w-1.5 h-1.5 rounded-full bg-white" />
                 <span className="text-xs font-semibold tracking-wide">100% Individual</span>
                 <span className="text-[10px] text-white/80 font-light hidden sm:inline">• Rotina Real</span>
-              </div>
+              </motion.div>
 
               {/* Badge 3: Goiaba Rosa sólido */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-goiaba text-brand-couve shadow-xs font-semibold">
+              <motion.div
+                whileHover={{ scale: 1.06, y: -2 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-goiaba text-brand-couve shadow-xs font-semibold cursor-default select-none"
+              >
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-couve" />
                 <span className="text-xs tracking-wide">Sem Terrorismo</span>
                 <span className="text-[10px] text-brand-couve/85 font-medium hidden sm:inline">• Alimentação com Paz</span>
-              </div>
+              </motion.div>
             </motion.div>
           </div>
         </div>
@@ -342,6 +362,31 @@ export function LandingPage() {
               fill="currentColor"
             />
           </svg>
+        </div>
+
+        {/* ETIQUETA 'SOBRE MIM' NO CENTRO EXATO DA DIVISÃO DA ONDA COM A SEÇÃO VERDE */}
+        <div className="absolute -bottom-8 sm:-bottom-10 md:-bottom-12 left-1/2 -translate-x-1/2 z-20 pointer-events-none select-none">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, rotate: -4 }}
+            whileInView={{ opacity: 1, scale: 1, rotate: -4 }}
+            viewport={{ once: true }}
+            animate={{
+              y: [0, -4, 0],
+              rotate: [-4, -1, -4, -7, -4]
+            }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            className="relative drop-shadow-2xl"
+          >
+            <img
+              src="/assets/v2/stickers/destaque_5.png"
+              alt="Sobre Mim"
+              className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain"
+            />
+          </motion.div>
         </div>
       </section>
 
@@ -370,7 +415,7 @@ export function LandingPage() {
               className="lg:col-span-5 relative z-10"
             >
               <div className="relative mx-auto max-w-md">
-                <div className="relative overflow-hidden rounded-[2.5rem] shadow-2xl border-4 border-brand-aveia/20 bg-brand-couve">
+                <div className="relative overflow-hidden rounded-[2.5rem] shadow-2xl border-4 border-brand-aveia/20 bg-brand-couve z-10">
                   <img
                     src="/assets/v2/photos/ana_21.png"
                     alt="Nutricionista Ana Luiza Ribeiro"
@@ -378,14 +423,25 @@ export function LandingPage() {
                   />
                 </div>
 
-                {/* Selo circular oficial da designer */}
-                <div className="absolute -bottom-8 -right-6 w-28 h-28 z-20">
+                {/* Selo circular oficial no Canto Inferior Direito com rotação suave e flutuação */}
+                <motion.div
+                  animate={{
+                    y: [0, -6, 0],
+                    rotate: [0, 4, 0, -4, 0]
+                  }}
+                  transition={{
+                    duration: 6,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                  className="absolute -bottom-8 -right-6 w-28 h-28 z-20 select-none pointer-events-none drop-shadow-md"
+                >
                   <img
                     src="/assets/v2/stickers/adesivo_2.png"
-                    alt="Selo aprovado"
-                    className="w-full h-full object-contain drop-shadow-md"
+                    alt="Selo Ana Luiza Ribeiro"
+                    className="w-full h-full object-contain"
                   />
-                </div>
+                </motion.div>
               </div>
             </motion.div>
 
@@ -441,17 +497,21 @@ export function LandingPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-4">
-                <a
+                <motion.a
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-pill-primary text-sm shadow-lg hover:shadow-xl"
+                  className="btn-pill-primary text-sm shadow-lg hover:shadow-2xl transition-shadow"
                 >
                   <MessageCircle className="w-4 h-4" />
                   Conversar com a Ana Luiza
-                </a>
+                </motion.a>
 
-                <a
+                <motion.a
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
                   href="https://instagram.com/aluizanutri"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -459,7 +519,7 @@ export function LandingPage() {
                 >
                   <InstagramIcon size={18} className="text-brand-goiaba" />
                   @aluizanutri
-                </a>
+                </motion.a>
               </div>
             </motion.div>
           </div>
@@ -608,15 +668,17 @@ export function LandingPage() {
           </div>
 
           <div className="mt-10 sm:mt-12">
-            <a
+            <motion.a
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.96 }}
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-brand-carambola text-brand-couve font-bold text-sm hover:bg-[#d8cc1c] transition-all shadow-lg hover:scale-105"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-brand-carambola text-brand-couve font-bold text-sm hover:bg-[#d8cc1c] transition-all shadow-lg hover:shadow-2xl"
             >
               <CalendarCheck className="w-4 h-4" />
               Agendar Avaliação Inicial
-            </a>
+            </motion.a>
           </div>
         </div>
       </section>
@@ -858,14 +920,16 @@ export function LandingPage() {
                 </div>
               </div>
               <div className="pt-8">
-                <a
+                <motion.a
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full text-center text-sm block py-3.5 rounded-full bg-white hover:bg-brand-aveia text-brand-couve font-bold transition-all shadow-md hover:shadow-lg hover:scale-[1.02]"
+                  className="w-full text-center text-sm block py-3.5 rounded-full bg-white hover:bg-brand-aveia text-brand-couve font-bold transition-colors shadow-md hover:shadow-xl"
                 >
                   Saber Valores
-                </a>
+                </motion.a>
               </div>
             </motion.div>
 
@@ -917,14 +981,16 @@ export function LandingPage() {
                 </div>
               </div>
               <div className="pt-8">
-                <a
+                <motion.a
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full text-center text-sm block py-3.5 rounded-full bg-white hover:bg-brand-aveia text-brand-mirtilo font-bold transition-all shadow-md hover:shadow-lg hover:scale-[1.02]"
+                  className="w-full text-center text-sm block py-3.5 rounded-full bg-white hover:bg-brand-aveia text-brand-mirtilo font-bold transition-colors shadow-md hover:shadow-xl"
                 >
                   Saber Valores
-                </a>
+                </motion.a>
               </div>
             </motion.div>
 
@@ -936,14 +1002,25 @@ export function LandingPage() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="lg:row-span-2 lg:col-start-3 lg:row-start-1 bg-brand-mexerica text-white rounded-3xl p-7 lg:p-8 shadow-2xl relative flex flex-col justify-between hover:scale-[1.01] transition-all duration-300 border-2 border-white/40"
             >
-              {/* Adesivo Oficial 3 como Selo Estilizado no Topo Direito */}
-              <div className="absolute -top-6 -right-4 w-20 h-20 md:w-24 md:h-24 pointer-events-none drop-shadow-md z-20 rotate-6">
+              {/* Adesivo Oficial 3 com balanço sutil orgânico */}
+              <motion.div
+                animate={{
+                  rotate: [6, 10, 6, 2, 6],
+                  y: [0, -3, 0]
+                }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+                className="absolute -top-6 -right-4 w-20 h-20 md:w-24 md:h-24 pointer-events-none drop-shadow-md z-20"
+              >
                 <img
                   src="/assets/v2/stickers/adesivo_3.png"
                   alt="Selo Destaque Oficial"
                   className="w-full h-full object-contain"
                 />
-              </div>
+              </motion.div>
 
               <div>
                 <div className="inline-block bg-white text-brand-mexerica text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm mb-4">
@@ -995,14 +1072,16 @@ export function LandingPage() {
                 </div>
               </div>
               <div className="pt-8">
-                <a
+                <motion.a
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full text-center text-sm block py-4 rounded-full bg-white hover:bg-brand-aveia text-brand-mexerica font-bold transition-all shadow-lg hover:shadow-xl hover:scale-[1.02]"
+                  className="w-full text-center text-sm block py-4 rounded-full bg-white hover:bg-brand-aveia text-brand-mexerica font-bold transition-colors shadow-lg hover:shadow-2xl"
                 >
                   Garantir Vaga
-                </a>
+                </motion.a>
               </div>
             </motion.div>
 
@@ -1024,14 +1103,16 @@ export function LandingPage() {
                       Nutrição também deve ser acessível.
                     </h3>
                   </div>
-                  <a
+                  <motion.a
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.96 }}
                     href={WHATSAPP_LINK}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="self-start sm:self-center text-center text-xs sm:text-sm py-2.5 px-5 rounded-full bg-white hover:bg-brand-aveia text-brand-couve font-bold transition-all shadow-md hover:shadow-lg hover:scale-105 shrink-0"
+                    className="self-start sm:self-center text-center text-xs sm:text-sm py-2.5 px-5 rounded-full bg-white hover:bg-brand-aveia text-brand-couve font-bold transition-colors shadow-md hover:shadow-xl shrink-0"
                   >
                     Consultar Vagas Sociais
-                  </a>
+                  </motion.a>
                 </div>
 
                 <p className="text-sm text-white/95 leading-relaxed font-normal mb-5">

@@ -235,17 +235,19 @@ export const InstagramSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Botão Oficial Seguir no Instagram */}
-              <a
+              {/* Botão Oficial Seguir no Instagram com Microinteração */}
+              <motion.a
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.96 }}
                 href={INSTAGRAM_PROFILE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-brand-couve text-white hover:bg-brand-oliva font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg hover:scale-[1.02] shrink-0"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-brand-couve text-white hover:bg-brand-oliva font-bold text-xs uppercase tracking-wider transition-colors shadow-md hover:shadow-xl shrink-0"
               >
                 <InstagramIcon size={16} className="text-brand-goiaba" />
                 <span>Seguir no Instagram</span>
                 <ExternalLink className="w-3.5 h-3.5 opacity-70" />
-              </a>
+              </motion.a>
             </div>
 
             {/* Grid 3x2 das Fotos em Tempo Real */}
