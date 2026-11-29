@@ -363,37 +363,20 @@ export function LandingPage() {
             />
           </svg>
         </div>
-
-        {/* ETIQUETA 'SOBRE MIM' NO CENTRO EXATO DA DIVISÃO DA ONDA COM A SEÇÃO VERDE */}
-        <div className="absolute -bottom-8 sm:-bottom-10 md:-bottom-12 left-1/2 -translate-x-1/2 z-20 pointer-events-none select-none">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, rotate: -4 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: -4 }}
-            viewport={{ once: true }}
-            animate={{
-              y: [0, -4, 0],
-              rotate: [-4, -1, -4, -7, -4]
-            }}
-            transition={{
-              duration: 5,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-            className="relative drop-shadow-2xl"
-          >
-            <img
-              src="/assets/v2/stickers/destaque_5.png"
-              alt="Sobre Mim"
-              className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain"
-            />
-          </motion.div>
-        </div>
       </section>
 
       {/* ====================================================================
           3. SEÇÃO APRESENTAÇÃO EDITORIAL (FUNDO VERDE COUVE #284D2C)
           ==================================================================== */}
       <section id="sobre" className="pt-10 md:pt-14 pb-20 md:pb-28 bg-brand-couve text-brand-aveia relative overflow-hidden">
+        {/* ETIQUETA 'SOBRE MIM' NO CENTRO EXATO DA DIVISÃO DA ONDA COM A SEÇÃO VERDE (Z-INDEX MÁXIMO, TOTALMENTE ESTÁTICO) */}
+        <div className="absolute -top-10 sm:-top-12 md:-top-14 left-1/2 -translate-x-1/2 z-50 pointer-events-none select-none">
+          <img
+            src="/assets/v2/stickers/destaque_5.png"
+            alt="Sobre Mim"
+            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain drop-shadow-2xl -rotate-6"
+          />
+        </div>
         {/* Adesivo 17: Em pé, gigante na parte inferior esquerda da tela verde, saindo da tela e encostando apenas na quina inferior esquerda da foto */}
         <div className="absolute -left-16 sm:-left-20 md:-left-24 -bottom-24 sm:-bottom-32 md:-bottom-36 w-[420px] sm:w-[520px] md:w-[620px] h-[650px] sm:h-[800px] md:h-[950px] pointer-events-none select-none z-0 opacity-80 rotate-[6deg]">
           <img
