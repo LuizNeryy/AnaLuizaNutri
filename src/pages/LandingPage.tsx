@@ -14,6 +14,7 @@ import {
   Activity,
   CalendarCheck,
 } from 'lucide-react'
+import { InstagramSection } from '../components/InstagramSection'
 
 const WHATSAPP_PHONE = '553184759120'
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
@@ -719,7 +720,7 @@ export function LandingPage() {
               </div>
             </motion.div>
 
-            {/* Etapa 3 - Mexerica */}
+            {/* Etapa 3 - Mexerica (Guia Prático com ícone de Livro/Guia de Nutrição) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -730,7 +731,7 @@ export function LandingPage() {
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <div className="w-14 h-14 rounded-2xl bg-brand-mexerica text-white flex items-center justify-center shadow-md group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                    <Sparkles className="w-7 h-7 text-white" />
+                    <BookOpen className="w-7 h-7 text-white" />
                   </div>
                   <span className="text-xs font-bold tracking-widest uppercase text-brand-mexerica bg-white px-3 py-1.5 rounded-full border border-brand-mexerica/20 shadow-xs">
                     03
@@ -1118,9 +1119,14 @@ export function LandingPage() {
       </section>
 
       {/* ====================================================================
-          7. FAQ ACCORDION BOUTIQUE
+          7. SEÇÃO INSTAGRAM FEED EM TEMPO REAL
           ==================================================================== */}
-      <section id="faq" className="py-24 md:py-32 bg-brand-creme relative">
+      <InstagramSection />
+
+      {/* ====================================================================
+          8. FAQ ACCORDION BOUTIQUE
+          ==================================================================== */}
+      <section id="faq" className="pt-8 sm:pt-12 pb-24 md:pb-32 bg-brand-creme relative">
         <div className="max-w-4xl mx-auto px-6 md:px-12">
           <div className="text-center mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-brand-oliva mb-2 block">
@@ -1184,7 +1190,7 @@ export function LandingPage() {
       </section>
 
       {/* ====================================================================
-          8. RODAPÉ DE ALTO PADRÃO BOUTIQUE (COUVE PROFUNDO #284D2C)
+          9. RODAPÉ DE ALTO PADRÃO BOUTIQUE (COUVE PROFUNDO #284D2C)
           ==================================================================== */}
       <footer className="bg-brand-couve text-brand-aveia pt-20 pb-12 border-t border-brand-couve relative overflow-hidden">
         {/* Marca d'água decorativa sutil */}
