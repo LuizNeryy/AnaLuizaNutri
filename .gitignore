@@ -25,3 +25,7 @@ dist-ssr
 
 # Raw designer assets folder (read-only original material)
 /Assets/
+
+# Auxiliares / rascunhos temporários
+src/auxiliares/
+auxiliares/

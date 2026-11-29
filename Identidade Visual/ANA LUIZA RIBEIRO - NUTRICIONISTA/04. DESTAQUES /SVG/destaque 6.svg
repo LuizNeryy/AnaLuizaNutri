@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_1" data-name="Camada 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1080">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #c4b818;
+      }
+
+      .cls-2 {
+        fill: #48679d;
+      }
+
+      .cls-3 {
+        fill: #284d2c;
+      }
+
+      .cls-4 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-3" x="-9.71" y="-9.71" width="1099.42" height="1099.42"/>
+    </clipPath>
+  </defs>
+  <rect class="cls-3" x="-9.71" y="-9.71" width="1099.42" height="1099.42"/>
+  <g class="cls-4">
+    <g>
+      <rect class="cls-1" x="176.19" y="410.11" width="736.03" height="756.46" rx="114.04" ry="114.04"/>
+      <g>
+        <rect class="cls-2" x="367.33" y="348.55" width="117.18" height="215.23"/>
+        <rect class="cls-2" x="603.9" y="348.55" width="117.18" height="215.23"/>
+      </g>
+      <g>
+        <path class="cls-3" d="M581.57,820.36v25.21c0,118.3-67.93,179.39-159.93,179.39s-159.45-61.09-159.45-179.39v-25.21c0-119.76,68.4-180.36,159.45-180.36s159.93,60.61,159.93,180.36ZM468.34,824.24c0-56.73-18.87-82.91-46.7-82.91s-46.7,26.18-46.7,82.91v25.21c0,56.24,19.81,81.94,46.7,81.94s46.7-25.7,46.7-81.94v-25.21Z"/>
+        <path class="cls-3" d="M779.24,1013.33h-113.22v-202.18l-56.61,53.82v-147.88l81.61-65.45h88.22v361.7Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

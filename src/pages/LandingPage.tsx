@@ -369,14 +369,6 @@ export function LandingPage() {
           3. SEÇÃO APRESENTAÇÃO EDITORIAL (FUNDO VERDE COUVE #284D2C)
           ==================================================================== */}
       <section id="sobre" className="pt-10 md:pt-14 pb-20 md:pb-28 bg-brand-couve text-brand-aveia relative overflow-hidden">
-        {/* ETIQUETA 'SOBRE MIM' NO CENTRO EXATO DA DIVISÃO DA ONDA COM A SEÇÃO VERDE (Z-INDEX MÁXIMO, TOTALMENTE ESTÁTICO) */}
-        <div className="absolute -top-10 sm:-top-12 md:-top-14 left-1/2 -translate-x-1/2 z-50 pointer-events-none select-none">
-          <img
-            src="/assets/v2/stickers/destaque_5.png"
-            alt="Sobre Mim"
-            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain drop-shadow-2xl -rotate-6"
-          />
-        </div>
         {/* Adesivo 17: Em pé, gigante na parte inferior esquerda da tela verde, saindo da tela e encostando apenas na quina inferior esquerda da foto */}
         <div className="absolute -left-16 sm:-left-20 md:-left-24 -bottom-24 sm:-bottom-32 md:-bottom-36 w-[420px] sm:w-[520px] md:w-[620px] h-[650px] sm:h-[800px] md:h-[950px] pointer-events-none select-none z-0 opacity-80 rotate-[6deg]">
           <img
@@ -398,7 +390,7 @@ export function LandingPage() {
               className="lg:col-span-5 relative z-10"
             >
               <div className="relative mx-auto max-w-md">
-                <div className="relative overflow-hidden rounded-[2.5rem] shadow-2xl border-4 border-brand-aveia/20 bg-brand-couve z-10">
+                <div className="relative overflow-hidden rounded-[2.5rem] shadow-2xl border-4 border-brand-aveia/20 bg-brand-couve">
                   <img
                     src="/assets/v2/photos/ana_21.png"
                     alt="Nutricionista Ana Luiza Ribeiro"
@@ -406,7 +398,7 @@ export function LandingPage() {
                   />
                 </div>
 
-                {/* Selo circular oficial no Canto Inferior Direito com rotação suave e flutuação */}
+                {/* Selo circular oficial com rotação suave e flutuação */}
                 <motion.div
                   animate={{
                     y: [0, -6, 0],
@@ -417,12 +409,12 @@ export function LandingPage() {
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
-                  className="absolute -bottom-8 -right-6 w-28 h-28 z-20 select-none pointer-events-none drop-shadow-md"
+                  className="absolute -bottom-8 -right-6 w-28 h-28 z-20 select-none pointer-events-none"
                 >
                   <img
                     src="/assets/v2/stickers/adesivo_2.png"
-                    alt="Selo Ana Luiza Ribeiro"
-                    className="w-full h-full object-contain"
+                    alt="Selo aprovado"
+                    className="w-full h-full object-contain drop-shadow-md"
                   />
                 </motion.div>
               </div>
