@@ -7,9 +7,11 @@ import {
   Sparkles,
   Bell,
   CheckCircle2,
+  User,
 } from 'lucide-react'
 
 const WHATSAPP_PHONE = '553184759120'
+const LOGIN_URL = 'https://app.analuizaribeiro.com.br/login'
 
 export function EbooksPage() {
   function openWhatsApp(msg?: string) {
@@ -46,17 +48,27 @@ export function EbooksPage() {
               />
             </Link>
 
-            <button
-              onClick={() =>
-                openWhatsApp(
-                  'Olá, Ana Luiza! Estou na página de e-books e gostaria de tirar uma dúvida.'
-                )
-              }
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-mirtilo hover:bg-brand-mirtilo/90 text-white text-xs font-semibold shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span className="hidden sm:inline">WhatsApp</span>
-            </button>
+            <div className="flex items-center gap-2.5">
+              <a
+                href={LOGIN_URL}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-brand-couve hover:bg-brand-oliva text-white text-xs font-semibold uppercase tracking-wider shadow-xs hover:shadow-md transition-all active:scale-95"
+              >
+                <User className="w-3.5 h-3.5 text-brand-carambola" />
+                <span className="hidden sm:inline">Área do Paciente</span>
+              </a>
+
+              <button
+                onClick={() =>
+                  openWhatsApp(
+                    'Olá, Ana Luiza! Estou na página de e-books e gostaria de tirar uma dúvida.'
+                  )
+                }
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-mirtilo hover:bg-brand-mirtilo/90 text-white text-xs font-semibold shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span className="hidden sm:inline">WhatsApp</span>
+              </button>
+            </div>
           </div>
         </header>
 

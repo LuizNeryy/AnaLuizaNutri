@@ -13,6 +13,7 @@ import {
   Scale,
   Activity,
   CalendarCheck,
+  User,
 } from 'lucide-react'
 import { InstagramSection } from '../components/InstagramSection'
 
@@ -20,6 +21,7 @@ const WHATSAPP_PHONE = '553184759120'
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
   'Olá, Ana Luiza! Gostaria de saber mais sobre as consultas nutricionais.'
 )}`
+const LOGIN_URL = 'https://app.analuizaribeiro.com.br/login'
 
 function InstagramIcon({ size = 20, className = '' }: { size?: number; className?: string }) {
   return (
@@ -161,14 +163,28 @@ export function LandingPage() {
             </Link>
           </nav>
 
-          {/* Botão Mobile */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
-            className="lg:hidden p-2 text-brand-couve hover:text-brand-mexerica transition-colors ml-auto"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Ações da Direita: Área do Paciente + Menu Mobile */}
+          <div className="flex items-center gap-3 z-10">
+            {/* Botão Área do Paciente Desktop */}
+            <motion.a
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              href={LOGIN_URL}
+              className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-couve text-white hover:bg-brand-oliva text-xs uppercase tracking-wider font-semibold transition-all shadow-xs hover:shadow-md border border-brand-couve/10"
+            >
+              <User className="w-3.5 h-3.5 text-brand-carambola" />
+              <span>Área do Paciente</span>
+            </motion.a>
+
+            {/* Botão Mobile */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+              className="lg:hidden p-2 text-brand-couve hover:text-brand-mexerica transition-colors ml-auto"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
 
         {/* Menu Mobile Dropdown */}
@@ -198,7 +214,14 @@ export function LandingPage() {
                 <BookOpen className="w-4 h-4" />
                 E-books & Materiais
               </Link>
-              <div className="pt-4 border-t border-brand-couve/10">
+              <div className="pt-4 border-t border-brand-couve/10 flex flex-col gap-2.5">
+                <a
+                  href={LOGIN_URL}
+                  className="w-full text-center text-sm font-semibold uppercase tracking-wider py-3 px-4 rounded-full bg-brand-couve text-white hover:bg-brand-oliva transition-all shadow-xs flex items-center justify-center gap-2"
+                >
+                  <User className="w-4 h-4 text-brand-carambola" />
+                  <span>Área do Paciente</span>
+                </a>
                 <a
                   href={WHATSAPP_LINK}
                   target="_blank"
